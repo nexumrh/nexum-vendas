@@ -126,8 +126,8 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.15}
 .rod{padding:30px 0;color:var(--ink3);font-size:14px;border-top:1px solid var(--line)}.rod .w{display:flex;gap:18px;flex-wrap:wrap}.rod a{color:var(--ink2);text-decoration:none}.rod a:hover{color:var(--blue)}
 .fim{background:linear-gradient(140deg,var(--navy2),var(--navy));color:#fff;padding:72px 0;text-align:center}.fim h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 12px}.fim p{color:#C8D7FF;max-width:640px;margin:0 auto 26px;font-size:18px}.fim .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .aviso-leg{color:var(--ink3);font-size:14px;line-height:1.55}
-.card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}.card:hover{border-color:#B9CCF7;box-shadow:0 10px 30px -18px rgba(6,26,75,.35);transform:translateY(-2px)}
-.card .ct{font-size:13px;font-weight:700;color:var(--blue-d);text-transform:uppercase;letter-spacing:.04em;display:flex;gap:8px;align-items:center}.card h3{font-size:19px;margin:0}.card p{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.5;flex:1}.card .mt{display:flex;justify-content:space-between;align-items:center;color:var(--ink3);font-size:14px;margin-top:6px}.card .mt b{color:var(--blue);display:inline-flex;gap:6px;align-items:center;font-weight:700}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}.card:hover{border-color:#B9CCF7;box-shadow:0 10px 30px -18px rgba(6,26,75,.35);transform:translateY(-2px)}
+.capa{margin:0 0 26px;border-radius:20px;overflow:hidden;aspect-ratio:1200/630;background:#0A2A72;box-shadow:0 18px 40px -28px rgba(6,26,75,.6)}.capa img{display:block;width:100%;height:100%}.card .im{display:block;aspect-ratio:1200/630;background:#0A2A72;overflow:hidden}.card .im img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}.card:hover .im img{transform:scale(1.03)}.card .tx{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px;flex:1}.card .ct{font-size:13px;font-weight:700;color:var(--blue-d);text-transform:uppercase;letter-spacing:.04em;display:flex;gap:8px;align-items:center}.card h3{font-size:19px;margin:0}.card p{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.5;flex:1}.card .mt{display:flex;justify-content:space-between;align-items:center;color:var(--ink3);font-size:14px;margin-top:6px}.card .mt b{color:var(--blue);display:inline-flex;gap:6px;align-items:center;font-weight:700}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:900px){.g3{grid-template-columns:1fr 1fr}}@media(max-width:620px){.g3{grid-template-columns:1fr}.topo .esc{display:none}}
 """
@@ -158,11 +158,11 @@ CSS_HUB = """
 .pop{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}.pop span{color:#C8D7FF;font-size:14px;margin-right:4px}.pop button{all:unset;cursor:pointer;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}.pop button:hover{background:rgba(255,255,255,.22)}
 .num{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;color:#C8D7FF;font-size:15px}.num b{display:block;color:#fff;font-family:var(--fd);font-size:28px}
 .sec{padding:56px 0}.sec.cz{background:var(--paper)}.sec h2{font-size:clamp(27px,3.2vw,36px);margin:0 0 8px}.sec .sub{color:var(--ink2);margin:0 0 26px}
-.dest{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.dest .grande{background:linear-gradient(140deg,var(--navy2),var(--navy));color:#fff;border:0;padding:30px;justify-content:flex-end;min-height:300px}.dest .grande .ct{color:#9CC4FF}.dest .grande h3{font-size:clamp(24px,2.6vw,32px)}.dest .grande p{color:#C8D7FF;font-size:17px;flex:0}.dest .grande .mt{color:#9CC4FF}.dest .grande .mt b{color:#fff}.dest .pequenos{display:grid;gap:14px}.dest .pequenos .card{padding:18px}.dest .pequenos .card h3{font-size:17px}
+.dest{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.dest .grande{background:linear-gradient(140deg,var(--navy2),var(--navy));color:#fff;border:0}.dest .grande .tx{padding:24px 28px 28px}.dest .grande .ct{color:#9CC4FF}.dest .grande h3{font-size:clamp(24px,2.6vw,32px)}.dest .grande p{color:#C8D7FF;font-size:17px;flex:0}.dest .grande .mt{color:#9CC4FF}.dest .grande .mt b{color:#fff}.dest .pequenos{display:grid;gap:14px}.dest .pequenos .card{flex-direction:row}.dest .pequenos .card .im{width:150px;flex:none;aspect-ratio:auto}.dest .pequenos .card .tx{padding:14px 18px;gap:6px}.dest .pequenos .card p{display:none}.dest .pequenos .card h3{font-size:17px}
 .abas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.abas button{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;color:var(--ink2);background:#fff}.abas button:hover{border-color:var(--blue);color:var(--blue)}.abas button.on{background:var(--ink);border-color:var(--ink);color:#fff}.abas button i{font-style:normal;opacity:.6;margin-left:4px}
 #res{display:none}#res.on{display:block}#res .vazio{border:1px dashed var(--line);border-radius:16px;padding:26px;color:var(--ink2)}mark{background:#FFE89A;color:inherit;border-radius:3px;padding:0 1px}
 .cta-b{display:flex;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 30px;margin-top:34px}.cta-b h3{font-size:22px;margin:0 0 6px}.cta-b p{margin:0;color:var(--ink2)}.cta-b .btn{flex:none}
-@media(max-width:900px){.dest{grid-template-columns:1fr}}@media(max-width:620px){.cta-b{flex-direction:column;align-items:flex-start}.busca kbd{display:none}.hero{padding:44px 0 40px}}
+@media(max-width:900px){.dest{grid-template-columns:1fr}}@media(max-width:520px){.dest .pequenos .card .im{width:110px}}@media(max-width:620px){.cta-b{flex-direction:column;align-items:flex-start}.busca kbd{display:none}.hero{padding:44px 0 40px}}
 """
 
 FONTES_G = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -194,9 +194,12 @@ ORG = {'@type': 'Organization', 'name': 'NEXUM RH', 'url': SITE + '/'}
 
 def cartao(a, pre, classe='card'):
     novo = '<span class="chip nw">Novo</span>' if a['novo'] else ''
-    return ('<a class="%s" href="%s%s.html" data-cat="%s"><span class="ct">%s %s</span><h3>%s</h3><p>%s</p>'
-            '<span class="mt"><span>%s %d min de leitura</span><b>Ler %s</b></span></a>') % (
-        classe, pre, a['slug'], e(a['cat']), e(a['cat']), novo, e(a['titulo']), e(a['desc']), svg(I['rel'], 15), a['min'], svg(I['seta'], 16))
+    grande = 'grande' in classe
+    img = '<span class="im"><img src="%simg/capa/%s%s.webp" width="%d" height="%d" alt="" loading="%s" decoding="async"></span>' % (
+        pre, a['slug'], '' if grande else '-p', 1200 if grande else 720, 630 if grande else 378, 'eager' if grande else 'lazy')
+    return ('<a class="%s" href="%s%s.html" data-cat="%s">%s<span class="tx"><span class="ct">%s %s</span><h3>%s</h3><p>%s</p>'
+            '<span class="mt"><span>%s %d min de leitura</span><b>Ler %s</b></span></span></a>') % (
+        classe, pre, a['slug'], e(a['cat']), img, e(a['cat']), novo, e(a['titulo']), e(a['desc']), svg(I['rel'], 15), a['min'], svg(I['seta'], 16))
 
 # ---------------------------------------------------------------- página de artigo
 def pagina(a):
@@ -225,7 +228,8 @@ def pagina(a):
 
     cta_t, cta_p = CTA[a['cta']]
     meio = ('<aside class="cta-m"><div><h3>%s</h3><p>%s</p></div><a class="btn br" href="%s">Testar grátis %s</a></aside>' % (e(cta_t), e(cta_p), TESTE, svg(I['seta'], 16)))
-    corpo = ['<section class="resumo" id="resumo"><h2>%s Resumo rápido</h2><ul>%s</ul></section>' % (
+    corpo = ['<figure class="capa"><img src="img/capa/%s.webp" width="1200" height="630" alt="%s" fetchpriority="high"></figure>' % (a['slug'], e(a['titulo'])),
+             '<section class="resumo" id="resumo"><h2>%s Resumo rápido</h2><ul>%s</ul></section>' % (
         svg(I['raio'], 18), ''.join('<li>%s<span>%s</span></li>' % (svg(I['ok'], 18), inline(x, '')) for x in a['resumo']))]
     for n, (s, t, c) in enumerate(secoes):
         corpo.append('<h2 id="%s">%s</h2>\n%s' % (s, e(t), bloco(c, '')))
@@ -329,7 +333,7 @@ function marca(t,ts){var s=esc(t),n=nm(s);if(!ts.length)return s;var mk=[];ts.fo
 function busca(v){var b=nm(v).trim();Object.keys(SIN).forEach(function(k){if((' '+b+' ').indexOf(' '+k+' ')>-1)b+=' '+SIN[k]});var ts=b.split(/[^a-z0-9]+/).filter(function(w){return w.length>1||/\d/.test(w)});if(!ts.length)return[];
 return GUIA.map(function(a){var tn=nm(a.t),sc=0,hit=0;ts.forEach(function(w){var h=0;if(tn.indexOf(w)>-1){sc+=6;h=1}if(a.k.indexOf(w)>-1){sc+=3;h=1}if(nm(a.d).indexOf(w)>-1){sc+=2;h=1}if(a.r.indexOf(w)>-1){sc+=1;h=1}hit+=h});if(tn.indexOf(nm(v).trim())>-1)sc+=10;return{a:a,sc:sc*(hit/ts.length)}}).filter(function(x){return x.sc>0}).sort(function(x,y){return y.sc-x.sc}).slice(0,24).map(function(x){x.ts=ts;return x})}
 var IC='<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',SE='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-function card(x){var a=x.a,ts=x.ts||[];return '<a class="card" href="guia/'+a.s+'.html"><span class="ct">'+esc(a.c)+(a.n?' <span class="chip nw">Novo</span>':'')+'</span><h3>'+marca(a.t,ts)+'</h3><p>'+marca(a.d,ts)+'</p><span class="mt"><span>'+IC+' '+a.m+' min de leitura</span><b>Ler '+SE+'</b></span></a>'}
+function card(x){var a=x.a,ts=x.ts||[];return '<a class="card" href="guia/'+a.s+'.html"><span class="im"><img src="guia/img/capa/'+a.s+'-p.webp" width="720" height="378" alt="" loading="lazy" decoding="async"></span><span class="tx"><span class="ct">'+esc(a.c)+(a.n?' <span class="chip nw">Novo</span>':'')+'</span><h3>'+marca(a.t,ts)+'</h3><p>'+marca(a.d,ts)+'</p><span class="mt"><span>'+IC+' '+a.m+' min de leitura</span><b>Ler '+SE+'</b></span></span></a>'}
 var tm;function roda(){var v=q.value;if(!v.trim()){res.classList.remove('on');normal.style.display='';return}var r=busca(v);res.classList.add('on');normal.style.display='none';rt.textContent=r.length?('Resultados para "'+v.trim()+'"'):'Nada encontrado';rs.textContent=r.length?(r.length+(r.length>1?' temas encontrados':' tema encontrado')):'';rl.innerHTML=r.length?r.map(card).join(''):'<div class="vazio">Não achamos esse tema. Tente outra palavra, como <b>férias</b>, <b>rescisão</b> ou <b>escala 5x2</b>, ou veja todos os temas.</div>';try{history.replaceState(null,'','?q='+encodeURIComponent(v.trim()))}catch(e){}}
 q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(roda,120)});
 q.addEventListener('keydown',function(ev){if(ev.key==='Enter'){var f=rl.querySelector('a');if(f)location.href=f.href}if(ev.key==='Escape'){q.value='';roda()}});
@@ -344,39 +348,8 @@ var P=new URLSearchParams(location.search);if(P.get('tema')){tema(P.get('tema'))
 
 # ---------------------------------------------------------------- imagens de compartilhamento
 def imagens():
-    from PIL import Image, ImageDraw, ImageFont
-    pasta = os.path.join(RAIZ, 'guia', 'img'); os.makedirs(pasta, exist_ok=True)
-    fb = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; fr = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-    def fundo():
-        im = Image.new('RGB', (1200, 630)); d = ImageDraw.Draw(im)
-        for y in range(630):
-            t = y / 630; c = (int(10 + (6 - 10) * t), int(42 + (26 - 42) * t), int(114 + (75 - 114) * t)); d.line([(0, y), (1200, y)], fill=c)
-        d.ellipse([820, -260, 1460, 380], fill=(18, 64, 150))
-        return im, d
-    def quebra(d, txt, f, larg):
-        ls, cur = [], ''
-        for w in txt.split():
-            t = (cur + ' ' + w).strip()
-            if d.textlength(t, font=f) <= larg: cur = t
-            else: ls.append(cur); cur = w
-        ls.append(cur); return ls
-    def faz(nome, cat, tit, rodape_txt):
-        im, d = fundo()
-        d.text((70, 62), 'NEXUM RH', font=ImageFont.truetype(fb, 34), fill=(255, 255, 255))
-        d.rectangle([272, 66, 274, 100], fill=(54, 163, 255))
-        d.text((292, 66), 'Guia trabalhista', font=ImageFont.truetype(fr, 30), fill=(200, 215, 255))
-        fc = ImageFont.truetype(fb, 24); w = d.textlength(cat.upper(), font=fc)
-        d.rounded_rectangle([70, 150, 70 + w + 36, 196], radius=23, fill=(31, 95, 232)); d.text((88, 158), cat.upper(), font=fc, fill=(255, 255, 255))
-        for tam in (66, 60, 54, 48):
-            f = ImageFont.truetype(fb, tam); ls = quebra(d, tit, f, 1060)
-            if len(ls) <= 4: break
-        y = 236
-        for l in ls[:4]: d.text((70, y), l, font=f, fill=(255, 255, 255)); y += int(tam * 1.22)
-        d.text((70, 560), rodape_txt, font=ImageFont.truetype(fr, 26), fill=(156, 196, 255))
-        im.save(os.path.join(pasta, nome + '.png'), optimize=True)
-    for a in ART:
-        faz(a['slug'], a['cat'], a['titulo'], 'Com o artigo da lei e o link oficial · vendas.nexumdp.com.br')
-    faz('guia', 'Atualizado em ' + data_br(HOJE), 'Leis trabalhistas para o comércio, sem juridiquês', 'Escala 5x2, férias, rescisão e mais · vendas.nexumdp.com.br')
+    import capas
+    capas.gerar(ART, RAIZ, 'Leis trabalhistas para o comércio, sem juridiquês', 'Atualizado em ' + data_br(HOJE))
 
 # ---------------------------------------------------------------- sitemap
 def sitemap():

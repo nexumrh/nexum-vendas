@@ -602,6 +602,8 @@ async function finalizar() {
   CK.pedId = ''; CK.asaas = null;
   try { var rc = await fetch('https://firestore.googleapis.com/v1/projects/nexum-30044/databases/(default)/documents/contratacoes?key=AIzaSyDdcLJdO2qnmiGsR1EsKFu-uJfs4FRNvA4', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }); if (rc.ok) { var jc = await rc.json(); CK.pedId = String(jc.name || '').split('/').pop(); } } catch (e) { }
   /* Asaas: cobrança gerada na hora, com o valor calculado pelo conector (PIX, boleto ou cartão) */
+  /* contrato aceito: o servidor gera o PDF (com data, hora, IP e versão), manda ao e-mail do cliente e guarda no CRM */
+  if (CK.pedId) { try { fetch(NEXUM_IA_URL + '/api/contrato/aceite', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sistema: 'rh', canal: 'site', ref: CK.pedId }) }).catch(function () { }); } catch (e) { } }
   if (CK.pedId && window.NX_ASAAS) { try { var ra = await fetch(window.NX_ASAAS + '/api/cobrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tipo: 'ped', id: CK.pedId }) }); if (ra.ok) { CK.asaas = await ra.json(); CK.links = []; } } catch (e) { } }
   CK.passo = 5; desenhar(); if (CK.asaas) asaasAcompanhar(); else if (CK.links.length === 1) window.open(CK.links[0][1], '_blank', 'noopener');
 }

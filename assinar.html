@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assinar contrato · NEXUM</title><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0A1733">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html,body{margin:0}body{font-family:Onest,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17213A;background:#F4F6FB;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+a{color:#1A5CFF}.topo{background:#0A1733;color:#fff}.topo .in{max-width:720px;margin:0 auto;padding:16px 20px;font-weight:800;letter-spacing:.06em}
+main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:26px 16px 50px}.cx{background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:24px 22px;box-shadow:0 6px 24px rgba(10,23,51,.06)}
+h1{font-size:24px;margin:0 0 6px}.sub{color:#5B6782;margin:0 0 18px}.dl{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;margin:0 0 18px;font-size:15px}.dl dt{color:#5B6782}.dl dd{margin:0;font-weight:600;word-break:break-word}
+.ler{display:flex;align-items:center;gap:10px;background:#EEF3FF;border:1px solid #D4E0FF;border-radius:12px;padding:12px 14px;margin:0 0 18px;text-decoration:none;font-weight:600}
+.ler svg,.ok svg,.er svg{flex:none}label.c{display:block;font-weight:600;margin:0 0 6px}input[type=text]{width:100%;min-height:48px;border:1px solid #C9D2E3;border-radius:10px;padding:10px 12px;font:inherit;font-size:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:15px}.chk input{width:22px;height:22px;margin-top:1px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:12px;background:#1A5CFF;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:default}.nota{color:#5B6782;font-size:13px;margin:12px 0 0}.ok,.er{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:14px 16px;font-size:15px}
+.ok{background:#E9F8EF;border:1px solid #BFE6CD;color:#14532D}.er{background:#FDEEEE;border:1px solid #F3C4C4;color:#7F1D1D}.msg{margin:14px 0 0}
+.rod{text-align:center;padding:20px 16px;color:#5B6782;font-size:13px}:focus-visible{outline:3px solid #9DBBFF;outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:520px){.dl{grid-template-columns:1fr}.dl dt{margin-top:6px}}</style></head>
+<body><header class="topo"><div class="in">NEXUM</div></header>
+<main><div class="cx" id="cx">
+<p id="carregando">Carregando o contrato...</p>
+<div id="tela" hidden>
+<h1 id="tit">Assinar contrato</h1><p class="sub" id="sub"></p>
+<dl class="dl"><dt>Contratante</dt><dd id="dNome"></dd><dt>CNPJ ou CPF</dt><dd id="dDoc"></dd><dt>Plano</dt><dd id="dPlano"></dd><dt>Cópia em PDF para</dt><dd id="dEmail"></dd></dl>
+<a class="ler" id="ler" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg><span id="lerTxt">Ler o contrato completo</span></a>
+<form id="f" novalidate><label class="c" for="nome">Seu nome completo</label><input type="text" id="nome" autocomplete="name" maxlength="120" required>
+<label class="chk"><input type="checkbox" id="aceite"><span id="aceiteTxt">Li e aceito o contrato.</span></label>
+<button class="btn" id="bt" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Assinar contrato</button>
+<p class="nota">Ao assinar, guardamos a data, a hora, o endereço de internet (IP) e a versão do contrato. A cópia em PDF vai para o e-mail mostrado acima.</p></form>
+</div>
+<div class="msg" id="msg" hidden></div>
+</div></main>
+<footer class="rod">NEXUM · Assinatura eletrônica de contrato</footer>
+<script>
+(function () {
+  var SRV = 'https://nexumrh.wevellenerrera21.workers.dev';
+  var IC_OK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>';
+  var IC_ER = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>';
+  var $ = function (id) { return document.getElementById(id); };
+  var t = (new URLSearchParams(location.search).get('t') || '').trim().toLowerCase();
+  function aviso(tipo, txt) { var m = $('msg'); m.hidden = false; m.innerHTML = '<div class="' + tipo + '">' + (tipo === 'ok' ? IC_OK : IC_ER) + '<span></span></div>'; m.querySelector('span').textContent = txt; }
+  function pedir(rota, corpo) {
+    return fetch(SRV + rota, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error((j.error && (j.error.message || j.error)) || j.erro || 'Não foi possível falar com o servidor. Tente de novo em instantes.'); return j; }); });
+  }
+  function fim(txt) { $('tela').hidden = true; aviso('ok', txt); }
+  if (!/^[a-f0-9]{32}$/.test(t)) { $('carregando').hidden = true; aviso('er', 'Link incompleto. Peça um novo link para a equipe da NEXUM.'); return; }
+  pedir('/api/contrato/ver-link', { t: t }).then(function (d) {
+    $('carregando').hidden = true;
+    if (d.status === 'assinado') { fim('Este contrato já foi assinado' + (d.assinadoEm ? ' em ' + new Date(d.assinadoEm).toLocaleString('pt-BR') : '') + '. A cópia em PDF foi enviada por e-mail.'); return; }
+    if (d.status === 'vencido') { aviso('er', 'Este link venceu. Peça um novo link para a equipe da NEXUM.'); return; }
+    $('tit').textContent = d.titulo || ('Contrato do ' + d.sistemaNome);
+    $('sub').textContent = 'Confira os dados, leia o contrato e assine abaixo.';
+    $('dNome').textContent = (d.contratante && d.contratante.nome) || '';
+    $('dDoc').textContent = (d.contratante && d.contratante.doc) || '';
+    $('dPlano').textContent = d.plano || 'Conforme combinado com a equipe';
+    $('dEmail').textContent = (d.contratante && d.contratante.email) || '';
+    $('ler').href = d.url; $('lerTxt').textContent = 'Ler o ' + (d.titulo || 'contrato') + ' completo';
+    $('aceiteTxt').textContent = 'Li e aceito o ' + (d.titulo || 'contrato') + ' do ' + d.sistemaNome + ', os termos de uso e a política de privacidade.';
+    if (d.contratante && d.contratante.responsavel) $('nome').value = d.contratante.responsavel;
+    $('tela').hidden = false;
+  }).catch(function (e) { $('carregando').hidden = true; aviso('er', e.message); });
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault(); $('msg').hidden = true;
+    var nome = $('nome').value.trim().replace(/\s+/g, ' ');
+    if (nome.length < 5 || nome.indexOf(' ') < 0) { aviso('er', 'Digite o seu nome completo.'); $('nome').focus(); return; }
+    if (!$('aceite').checked) { aviso('er', 'Marque que leu e aceita o contrato.'); $('aceite').focus(); return; }
+    $('bt').disabled = true;
+    pedir('/api/contrato/assinar-link', { t: t, nome: nome, aceite: true }).then(function (r) {
+      fim(r.ja ? 'Este contrato já foi assinado. A cópia em PDF foi enviada por e-mail.' : 'Contrato assinado. A cópia em PDF vai chegar em ' + (r.para || 'seu e-mail') + ' em alguns minutos. Se não chegar, olhe a caixa de spam.');
+    }).catch(function (e) { $('bt').disabled = false; aviso('er', e.message); });
+  });
+})();
+</script></body></html>

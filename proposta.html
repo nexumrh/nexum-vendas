@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proposta NEXUM</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html,body{margin:0}body{font-family:Onest,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17213A;background:#F4F5F9;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+a{color:#1A5CFF}.topo{background:#0A1733;color:#fff;border-bottom:3px solid #1A5CFF}.topo .in{max-width:760px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:12px}.topo b{font-weight:800;letter-spacing:.06em;font-size:18px}.topo span{margin-left:auto;color:#B9C4E0;font-size:13px;font-weight:600;letter-spacing:.04em}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:26px 20px 10px}.card{background:#fff;border:1px solid #E2E6F0;border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(10,23,51,.04)}
+h1{font-size:25px;margin:0 0 4px;line-height:1.25}.sub{color:#5B6782;margin:0 0 20px}.dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:0 0 20px;font-size:15px}.dl dt{color:#5B6782}.dl dd{margin:0;font-weight:600;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}th{text-align:left;color:#5B6782;font-size:12px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;padding:0 0 8px;border-bottom:1px solid #E2E6F0}td{padding:12px 0;border-bottom:1px solid #EEF1F6;vertical-align:top}td small{display:block;color:#5B6782;font-size:13px}td.v,th.v{text-align:right;white-space:nowrap}
+.tot{display:flex;flex-direction:column;gap:4px;align-items:flex-end;margin:0 0 20px;font-size:15px}.tot div{display:flex;gap:18px}.tot span{color:#5B6782}.tot .g{font-size:22px;font-weight:800;color:#0A1733}.tot .g span{font-size:15px;font-weight:600;align-self:center}
+.obs{background:#F4F7FF;border:1px solid #DCE5FF;border-radius:12px;padding:12px 14px;margin:0 0 20px;font-size:15px;white-space:pre-wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:12px;background:#1A5CFF;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}.btn:hover{background:#0E47D6}
+.nota{color:#5B6782;font-size:14px;margin:12px 0 0}.aviso{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:14px 16px;font-size:15px;background:#FFF6E5;border:1px solid #F3D9A4;color:#7A4B00;margin:0 0 18px}.aviso svg{flex:none;margin-top:2px}
+.carr{color:#5B6782;text-align:center;padding:40px 0}.rod{text-align:center;padding:20px 16px;color:#5B6782;font-size:13px}:focus-visible{outline:3px solid #9DBBFF;outline-offset:2px}[hidden]{display:none!important}
+@media (max-width:560px){.dl{grid-template-columns:1fr;gap:0 0}.dl dd{margin-bottom:8px}.card{padding:18px}}
+@media print{.topo{background:#fff;color:#0A1733}.btn,.nota{display:none}body{background:#fff}.card{border:0;box-shadow:none}}</style>
+</head>
+<body>
+<header class="topo"><div class="in"><b>NEXUM</b><span>PROPOSTA COMERCIAL</span></div></header>
+<main><div class="card" id="cx"><p class="carr">Carregando a proposta…</p></div></main>
+<footer class="rod">NEXUM · vendas.nexumdp.com.br</footer>
+<script>
+(function () {
+  'use strict';
+  var PROJ = 'nexum-30044', KEY = 'AIzaSyDdcLJdO2qnmiGsR1EsKFu-uJfs4FRNvA4';
+  var BASE = 'https://firestore.googleapis.com/v1/projects/' + PROJ + '/databases/(default)/documents/propostasWeb/';
+  var PLANOS = { essencial: ['Ponto Essencial', 'até 10 funcionários, só ponto'], profissional: ['Profissional', 'até 50 funcionários'], empresa: ['Empresa', 'funcionários ilimitados'], recrutamento: ['NEXUM Recrutamento e Seleção', 'contratado à parte'] };
+  var cx = document.getElementById('cx');
+  var ICO_AV = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function brl(v) { return (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+  function dt(s) { var d = new Date(s); if (isNaN(d)) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; } return d.toLocaleDateString('pt-BR'); }
+  function val(f) { if (!f) return null; if ('stringValue' in f) return f.stringValue; if ('integerValue' in f) return +f.integerValue; if ('doubleValue' in f) return f.doubleValue; if ('booleanValue' in f) return f.booleanValue; if ('timestampValue' in f) return f.timestampValue; return null; }
+  function erro(msg) { cx.innerHTML = '<div class="aviso">' + ICO_AV + '<div>' + esc(msg) + '</div></div><p class="nota" style="margin:0">Se precisar, peça um novo link para quem te enviou a proposta.</p>'; }
+  var tok = (new URLSearchParams(location.search).get('t') || '').replace(/[^a-zA-Z0-9]/g, '');
+  if (tok.length < 20) { erro('Este link de proposta está incompleto.'); return; }
+  fetch(BASE + tok + '?key=' + KEY).then(function (r) { if (r.status === 404) throw new Error('404'); if (!r.ok) throw new Error('http'); return r.json(); }).then(function (doc) {
+    var f = doc.fields || {}, p = {}; Object.keys(f).forEach(function (k) { p[k] = val(f[k]); });
+    mostrar(p); contar(doc, p);
+  }).catch(function (e) { erro(e.message === '404' ? 'Não encontramos esta proposta. Ela pode ter sido substituída por outra.' : 'Não foi possível abrir a proposta agora. Confira a internet e tente de novo.'); });
+
+  function mostrar(p) {
+    var soRs = p.plano === 'recrutamento', pl = PLANOS[p.plano] || null, itens = [];
+    if (!soRs && pl) itens.push(['NEXUM RH · Plano ' + pl[0], pl[1]]);
+    if (p.rs || soRs) itens.push(['NEXUM Recrutamento e Seleção', soRs ? 'contratado à parte' : 'contratado à parte, para usar com o plano']);
+    var meses = Math.max(1, +p.meses || 1), desc = +p.desconto || 0, venceu = false;
+    if (p.validade) { var vd = new Date(String(p.validade).length === 10 ? p.validade + 'T23:59:59' : p.validade); venceu = !isNaN(vd) && vd < new Date(); }
+    document.title = 'Proposta NEXUM' + (p.numero ? ' ' + p.numero : '');
+    var h = '<h1>Proposta para ' + esc(p.empresa || p.contato || 'você') + '</h1><p class="sub">' + (p.numero ? 'Nº ' + esc(p.numero) + ' · ' : '') + 'Enviada em ' + esc(dt(p.criadoEm)) + (p.criadoPor ? ' por ' + esc(p.criadoPor) : '') + '</p>';
+    if (venceu) h += '<div class="aviso">' + ICO_AV + '<div>Esta proposta valia até ' + esc(dt(p.validade)) + '. Os valores podem ter mudado: peça uma atualização para quem te enviou.</div></div>';
+    h += '<dl class="dl">' + (p.empresa ? '<dt>Empresa</dt><dd>' + esc(p.empresa) + '</dd>' : '') + (p.contato ? '<dt>Contato</dt><dd>' + esc(p.contato) + '</dd>' : '') + '<dt>Período</dt><dd>' + (meses === 1 ? 'Mensal' : meses + ' meses') + '</dd>' + (p.validade && !venceu ? '<dt>Válida até</dt><dd>' + esc(dt(p.validade)) + '</dd>' : '') + '</dl>';
+    h += '<table><thead><tr><th>O que está incluído</th></tr></thead><tbody>' + itens.map(function (x) { return '<tr><td><b>' + esc(x[0]) + '</b><small>' + esc(x[1]) + '</small></td></tr>'; }).join('') + '</tbody></table>';
+    h += '<div class="tot"><div><span>Por mês</span><b>' + brl(p.mensal) + '</b></div>' + (desc > 0 ? '<div><span>Desconto</span><b>' + String(desc).replace('.', ',') + '%</b></div>' : '') + (meses > 1 || desc > 0 ? '<div class="g"><span>Total' + (meses > 1 ? ' em ' + meses + ' meses' : '') + '</span>' + brl(p.total) + '</div>' : '') + '</div>';
+    if (p.obs) h += '<div class="obs">' + esc(p.obs) + '</div>';
+    if (!venceu && !desc && !soRs && pl) h += '<a class="btn" href="https://vendas.nexumdp.com.br/?comprar=' + encodeURIComponent(p.plano) + (p.rs ? '&rs=1' : '') + (meses === 12 ? '&meses=12' : '') + '">Contratar pelo site</a><p class="nota">Ou responda a mensagem de quem te enviou a proposta para tirar dúvidas.</p>';
+    else h += '<p class="nota" style="margin-top:0">Para contratar' + (desc > 0 ? ' com o desconto desta proposta' : '') + ', responda a mensagem de quem te enviou a proposta.</p>';
+    cx.innerHTML = h;
+  }
+
+  function contar(doc, p) {
+    var mk = 'nexum:prop:' + tok; try { if (sessionStorage.getItem(mk)) return; sessionStorage.setItem(mk, '1'); } catch (e) { }
+    var ag = new Date().toISOString(), n = (+p.aberturas || 0) + 1, fields = { ultimaAberturaEm: { stringValue: ag }, aberturas: { integerValue: String(n) } }, mask = ['ultimaAberturaEm', 'aberturas'];
+    if (!p.abertaEm) { fields.abertaEm = { stringValue: ag }; mask.push('abertaEm'); }
+    var q = mask.map(function (m) { return 'updateMask.fieldPaths=' + m; }).join('&') + '&currentDocument.updateTime=' + encodeURIComponent(doc.updateTime) + '&key=' + KEY;
+    fetch(BASE + tok + '?' + q, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: fields }) }).catch(function () { });
+  }
+})();
+</script>
+</body>
+</html>

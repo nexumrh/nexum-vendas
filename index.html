@@ -1254,5 +1254,11 @@ window.ERRO38 = { sistema: 'Site', ctx: () => ({ tela: location.pathname }) };
   } catch (e) { } return r; }; }
 })();
 </script>
+<script>
+/* Link da proposta online: ?comprar=plano abre a compra já no plano da proposta */
+(function () { try { var q = new URLSearchParams(location.search), k = (q.get('comprar') || '').replace(/[^a-z]/g, ''); if (!k || typeof PLANOS === 'undefined' || !PLANOS[k] || typeof abrirCompra !== 'function') return;
+  var go = function () { if (q.get('rs') === '1' && k !== 'recrutamento') CK.rs = true; if (q.get('meses') === '12') { CK.meses = 12; CK.forma = 'link'; } abrirCompra(k); };
+  if (document.readyState === 'complete') setTimeout(go, 300); else addEventListener('load', function () { setTimeout(go, 300); }); } catch (e) { } })();
+</script>
 </body>
 </html>

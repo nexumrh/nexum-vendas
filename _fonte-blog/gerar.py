@@ -262,9 +262,9 @@ def pagina(a):
              svg(I['cal'], 17), a['upd'], data_br(a['upd']), svg(I['rel'], 17), a['min'], svg(I['lei'], 17), e(a['norma'])),
          '<div class="w ag"><article class="corpo">%s</article>' % '\n'.join(corpo),
          '<aside class="lado"><nav class="toc" aria-label="Neste artigo"><b>%s Neste artigo</b>%s</nav>' % (svg(I['lista'], 15), ''.join('<a href="#%s">%s</a>' % (s, e(t)) for s, t in toc)),
-         '<div class="cta-l"><h3>%s</h3><p>%s</p><a class="btn" href="%s">Testar grátis por 14 dias</a><small>Sem cartão e sem instalar nada</small></div></aside></div>' % (e(cta_t), e(cta_p), TESTE),
+         '<div class="cta-l"><h3>%s</h3><p>%s</p><a class="btn" href="%s">Testar grátis por 7 dias</a><small>Sem cartão e sem instalar nada</small></div></aside></div>' % (e(cta_t), e(cta_p), TESTE),
          '<section class="rel"><div class="w"><h2>Leia também</h2><div class="g3">%s</div></div></section>' % ''.join(cartao(x, '') for x in rel),
-         ('<section class="fim"><div class="w"><h2>O RH da sua loja seguindo a lei sem esforço</h2><p>Ponto pelo rosto, folha com as tabelas de 2026, escalas da nova jornada e documentos assinados pelo celular. Teste 14 dias grátis, sem cartão.</p>'
+         ('<section class="fim"><div class="w"><h2>O RH da sua loja seguindo a lei sem esforço</h2><p>Ponto pelo rosto, folha com as tabelas de 2026, escalas da nova jornada e documentos assinados pelo celular. Teste 7 dias grátis, sem cartão.</p>'
           '<div class="acoes"><a class="btn br" href="%s">Testar grátis</a><a class="btn ln" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" href="../blog.html">Ver todos os temas</a></div></div></section>') % TESTE,
          '</main>', rodape(pre), '<script>' + JS_ART + '</script>', L38, '</body></html>']
     return '\n'.join(h)
@@ -315,7 +315,7 @@ def hub():
          '<div class="abas" role="tablist">%s</div>' % ('<button type="button" class="on" data-tema="">Todos<i>%d</i></button>' % len(ART) + ''.join(
              '<button type="button" data-tema="%s">%s<i>%d</i></button>' % (CAT_SLUG[c], e(c), cont[c]) for c in CATS)),
          '<div class="g3" id="grade">%s</div>' % ''.join(cartao(a, 'guia/').replace('data-cat="', 'data-tema="%s" data-cat="' % CAT_SLUG[a['cat']], 1) for a in ordem),
-         ('<div class="cta-b"><div><h3>No NEXUM RH estas regras já vêm aplicadas</h3><p>A IA do sistema responde citando o artigo, e os alertas de férias vencendo, intervalo curto e horas extras frequentes aparecem sozinhos.</p></div><a class="btn" href="%s">Testar grátis por 14 dias</a></div>' % TESTE),
+         ('<div class="cta-b"><div><h3>No NEXUM RH estas regras já vêm aplicadas</h3><p>A IA do sistema responde citando o artigo, e os alertas de férias vencendo, intervalo curto e horas extras frequentes aparecem sozinhos.</p></div><a class="btn" href="%s">Testar grátis por 7 dias</a></div>' % TESTE),
          '<p class="aviso-leg" style="margin-top:26px">Conteúdo informativo, em linguagem simples. Antes de decidir um caso, confira o texto oficial e a convenção coletiva da sua categoria e, se precisar, fale com um advogado trabalhista ou com o seu contador.</p></div></section>',
          '</div></main>', rodape(''),
          '<script>var GUIA=%s;var CATS=%s;%s</script>' % (json.dumps(dados, ensure_ascii=False, separators=(',', ':')), json.dumps(CAT_SLUG, ensure_ascii=False), JS_HUB),

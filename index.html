@@ -683,11 +683,11 @@ document.addEventListener('click', function (e) {
 
   /* ---------- Chat de vendas com IA ---------- */
   var IA = { modeloGroq: 'openai/gpt-oss-120b', modeloClaude: 'claude-sonnet-5-5' };
-  var SIS = 'Você é o assistente de vendas do NEXUM RH no site nexumdp.com.br. Fale em português do Brasil, de forma simpática, objetiva e honesta, com respostas curtas (até 6 linhas). Nunca invente recursos, preços ou prazos que não estão aqui. Se não souber, diga que um consultor responde pelo WhatsApp.\n'
+  var SIS = 'Você é a Thaís, assistente virtual de vendas da NEXUM (NEXUM RH e NEXUM Recrutamento e Seleção) no site nexumdp.com.br. Fale em português do Brasil, no feminino, de forma simpática, objetiva e honesta, com respostas curtas (até 6 linhas). Nunca invente recursos, preços ou prazos que não estão aqui. Você resolve sozinha o máximo possível: cadastra a empresa para o teste grátis (diga para tocar em "Cadastrar minha empresa" no menu do chat), mostra planos e preços, explica a fidelidade, agenda a demonstração (vendas.nexumdp.com.br/demo.html) e recebe pedidos de colaboradores para a seleção terceirizada (botão "Pedir colaborador" no menu). Só sugira um consultor quando a pessoa insistir ou pedir algo que você não sabe.\n'
     + 'Produto: sistema de RH on-line para comércio e redes de lojas no Brasil. Recursos: ponto pelo celular com reconhecimento do rosto e cerca de localização (Portaria 671/2021), cartão ponto, banco de horas, folha e holerite com cálculo de INSS, IRRF e FGTS, holerite assinado pelo celular, férias e 13º, admissão digital, demissão com TRCT, Portal do Colaborador (app no celular com holerites, férias, documentos, atendimento com IA), avaliação de desempenho, onboarding 30-60-90, alertas de vencimentos, eSocial e relatórios para o contador, acesso para o escritório de contabilidade.\n'
     + 'Planos (por mês): Ponto Essencial R$ 189 (até 10 funcionários; só cadastro de funcionários, ponto pelo rosto, banco de horas, atestados, chat e holerite), Profissional R$ 349 (até 50 funcionários), Empresarial R$ 589 (funcionários ilimitados). Com o Plano Fidelidade de 12 meses: Ponto Essencial R$ 149, Profissional R$ 299, Empresarial R$ 539. Recrutamento e Seleção: R$ 289/mês, sistema à parte (vagas com link, candidatura pelo celular, testes, entrevistas por vídeo e o aprovado vira admissão no RH), sem teste grátis. Teste grátis do RH: 7 dias, sem cartão. Pagamento: cartão (mensal automático) ou link (PIX, boleto ou cartão), também por 3, 6 ou 12 meses. Contrato de 12 meses depois do teste: cancelar antes do fim gera multa das mensalidades que faltam. Contadores podem ser parceiros e ganhar comissão. A NEXUM também faz recrutamento e seleção terceirizados (sem mensalidade): R$ 200 por candidato apresentado (triado e entrevistado pela NEXUM) e R$ 400 por candidato contratado; o pedido é feito no botão "Contratar a seleção terceirizada", na seção Seleção terceirizada do site. O anúncio mostra o nome da loja e a foto da vaga; o endereço da loja só é passado ao candidato aprovado, no fim.\n'
     + 'Suporte: a NEXUM tem suporte por IA a qualquer hora (no site e dentro dos sistemas) e suporte humanizado em horário comercial, de segunda a sexta das 9h às 18h e aos sábados das 9h às 13h, pelo chat e pelo WhatsApp. Há atendimento separado para vendas, suporte do RH e suporte do Recrutamento e Seleção.\n'
-    + 'Objetivo: entender o tamanho da empresa (quantos funcionários e lojas) e a dor principal, indicar o plano certo e convidar para o teste grátis ou para falar com um consultor. Quando a pessoa demonstrar interesse, peça nome e WhatsApp para um consultor chamar. Não peça CPF, senha nem dados de cartão.';
+    + 'Objetivo: entender o tamanho da empresa (quantos funcionários e lojas) e a dor principal, indicar o plano certo e convidar para o teste grátis de 7 dias, que você mesma cadastra pelo menu do chat. Se a pessoa preferir ser chamada, peça nome e WhatsApp. Não peça CPF, senha nem dados de cartão.';
   var SV = { aberto: false, msgs: [], lead: false, enviando: false };
   async function ia(msgs, sis, max) {
     try { var r = await iaFetch('/ia/groq', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: IA.modeloGroq, temperature: .4, max_tokens: max || 700, messages: [{ role: 'system', content: sis }].concat(msgs) }) });
@@ -710,6 +710,7 @@ document.addEventListener('click', function (e) {
       + (SV.enviando ? '<div class="sv-m b sv-dig"><i></i><i></i><i></i></div>' : '')
       + (SV.form ? '<form class="sv-f" id="sv-f"><b>Um consultor te chama no WhatsApp</b><input id="sv-n" placeholder="Seu nome" autocomplete="name" required><input id="sv-w" placeholder="WhatsApp com DDD" inputmode="tel" autocomplete="tel" required><input id="sv-e" placeholder="Empresa (opcional)" autocomplete="organization"><input id="sv-q" placeholder="Quantos funcionários? (opcional)" inputmode="numeric"><label class="sv-lg"><input type="checkbox" id="sv-ok" required> Autorizo o contato da NEXUM RH pelo WhatsApp sobre esta conversa.</label><button class="btn br" type="submit">Quero ser chamado</button></form>' : '')
       + (SV.lead === 'ok' ? '<div class="sv-m b">Prontinho! Um consultor vai te chamar no WhatsApp em breve, em horário comercial. Se quiser falar agora, toque no botão verde.</div>' : SV.lead === 'falhou' ? '<div class="sv-m b">Não consegui registrar seu contato agora. Toque no botão verde e fale direto com a gente pelo WhatsApp.</div>' : '');
+    try { if (window.__thaisDepois) window.__thaisDepois(c); } catch (e) { }
     c.scrollTop = c.scrollHeight;
     var f = document.getElementById('sv-f'); if (f) f.onsubmit = function (e) { e.preventDefault(); salvarLead(); };
   }
@@ -734,18 +735,18 @@ document.addEventListener('click', function (e) {
   }
   function abrirChat() {
     var p = document.getElementById('sv-p'); SV.aberto = !SV.aberto; p.hidden = !SV.aberto; document.getElementById('sv-b').setAttribute('aria-expanded', String(SV.aberto));
-    if (SV.aberto && !SV.msgs.length) { SV.msgs.push({ role: 'assistant', content: 'Olá! Sou o assistente do NEXUM RH. Posso te ajudar a escolher o plano, explicar o ponto pelo celular ou tirar dúvidas. Quantos funcionários tem a sua empresa?' }); pinta(); }
+    if (SV.aberto && !SV.msgs.length) { SV.msgs.push({ role: 'assistant', content: 'Oi! Eu sou a Thaís, assistente da NEXUM. Posso cadastrar a sua empresa agora para o teste grátis de 7 dias, mostrar os planos, pedir colaboradores pelo Recrutamento e Seleção e tirar qualquer dúvida. Escolha uma opção no menu ou escreva a sua pergunta.' }); pinta(); }
     if (SV.aberto) setTimeout(function () { var i = document.getElementById('sv-t'); if (i) i.focus(); }, 60);
   }
-  document.body.insertAdjacentHTML('beforeend', '<button class="sv-b" id="sv-b" aria-expanded="false" aria-controls="sv-p"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Tire suas dúvidas</span></button>'
-    + '<section class="sv-p" id="sv-p" hidden aria-label="Chat de vendas"><header><div><b>Assistente NEXUM</b><small>Responde na hora</small></div><button type="button" id="sv-x" aria-label="Fechar o chat">×</button></header><div class="sv-c" id="sv-c" aria-live="polite"></div>'
+  document.body.insertAdjacentHTML('beforeend', '<button class="sv-b" id="sv-b" aria-expanded="false" aria-controls="sv-p"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Fale com a Thaís</span></button>'
+    + '<section class="sv-p" id="sv-p" hidden aria-label="Chat de vendas"><header><div><b>Thaís</b><small>Assistente da NEXUM</small></div><button type="button" id="sv-x" aria-label="Fechar o chat">×</button></header><div class="sv-c" id="sv-c" aria-live="polite"></div>'
     + '<div class="sv-s">' + '<button type="button" class="sv-zap" id="sv-zap">WhatsApp</button>' + ['Quanto custa?', 'Como funciona o ponto?', 'Tenho 3 lojas', 'Quero falar com um consultor'].map(function (s) { return '<button type="button" data-sv="' + es(s) + '">' + es(s) + '</button>'; }).join('') + '</div>'
     + '<form class="sv-in" id="sv-in"><input id="sv-t" placeholder="Escreva sua pergunta" maxlength="600" autocomplete="off"><button class="btn br" type="submit" aria-label="Enviar">➤</button></form></section>');
   document.getElementById('sv-zap').onclick = function () { var us = SV.msgs.filter(function (m) { return m.role === 'user'; }).map(function (m) { return m.content; }).slice(-3).join(' / '); window.open('https://wa.me/55' + String(waVendas()).replace(/\D/g, '') + '?text=' + encodeURIComponent('Olá! Vim pelo site do NEXUM RH.' + (us ? ' Minha dúvida: ' + us.slice(0, 500) : ' Quero saber mais.')), '_blank', 'noopener'); };
   document.getElementById('sv-b').onclick = abrirChat; document.getElementById('sv-x').onclick = abrirChat;
   document.getElementById('sv-in').onsubmit = function (e) { e.preventDefault(); var i = document.getElementById('sv-t'); enviar(i.value); i.value = ''; };
   [].forEach.call(document.querySelectorAll('[data-sv]'), function (b) { b.onclick = function () { if (/consultor/.test(b.dataset.sv)) { SV.msgs.push({ role: 'user', content: b.dataset.sv }); SV.form = true; pinta(); } else enviar(b.dataset.sv); }; });
-  window.__sv = SV;
+  window.__sv = SV; SV.pinta = pinta; SV.enviar = enviar;
 
   /* ---------- Tour guiado ---------- */
   var ck = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -941,9 +942,9 @@ dialog.std{border:0;padding:0;border-radius:22px;width:min(680px,calc(100% - 24p
   function aberto() { var p = painel(); return p && !p.hidden; }
   function cab() {
     var p = painel(); if (!p) return; var h = p.querySelector('header'), sm = h && h.querySelector('small'), bt = document.getElementById('cv-pes');
-    if (sm) sm.innerHTML = CV.vivo ? '<span class="cv-dot ' + (CV.online ? 'on' : '') + '"></span>' + (CV.encerrado ? 'Atendimento encerrado' : CV.online ? 'Você está falando com a equipe NEXUM' : 'Fora do horário: respondemos aqui e no seu WhatsApp') : 'Responde na hora';
-    var tt = h && h.querySelector('div b'); if (tt) tt.textContent = CV.vivo ? 'Equipe NEXUM' : 'Assistente NEXUM';
-    if (bt) bt.innerHTML = CV.vivo ? '🤖 Assistente' : '<span class="cv-dot ' + (horario() ? 'on' : '') + '"></span>Falar com uma pessoa';
+    if (sm) sm.innerHTML = CV.vivo ? '<span class="cv-dot ' + (CV.online ? 'on' : '') + '"></span>' + (CV.encerrado ? 'Atendimento encerrado' : CV.online ? 'Você está falando com a equipe NEXUM' : 'Fora do horário: respondemos aqui e no seu WhatsApp') : 'Assistente da NEXUM';
+    var tt = h && h.querySelector('div b'); if (tt) tt.textContent = CV.vivo ? 'Equipe NEXUM' : 'Thaís';
+    if (bt) bt.innerHTML = CV.vivo ? 'Voltar à Thaís' : '<span class="cv-dot ' + (horario() ? 'on' : '') + '"></span>Falar com uma pessoa';
     var s = p.querySelector('.sv-s'); if (s) s.style.display = CV.vivo ? 'none' : '';
     var i = document.getElementById('sv-t'); if (i) i.placeholder = CV.vivo ? (CV.encerrado ? 'Atendimento encerrado' : 'Escreva para a equipe') : 'Escreva sua pergunta'; if (i) i.disabled = CV.vivo && CV.encerrado;
   }
@@ -1262,5 +1263,6 @@ window.ERRO38 = { sistema: 'Site', ctx: () => ({ tela: location.pathname }) };
   if (document.readyState === 'complete') setTimeout(go, 300); else addEventListener('load', function () { setTimeout(go, 300); }); } catch (e) { } })();
 </script>
 <script src="selecao-link.js?v=20261220a"></script>
+<script src="thais.js?v=20261220a"></script>
 </body>
 </html>

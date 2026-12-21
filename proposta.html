@@ -142,7 +142,10 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}th{text
     T.tipo = tipo; T.sobre = 'Esta página mostra a <b>proposta comercial</b> que a NEXUM preparou para a sua empresa: o plano, o que está incluído e o valor por mês.';
     T.nota = 'Quer ver os planos agora? Eles estão no <a class="nxe-l" href="' + NXE.site + '">site da NEXUM</a>, com teste grátis de 7 dias.'; NXE.mostrar(cx, T);
   }
-  var tok = (new URLSearchParams(location.search).get('t') || '').replace(/[^a-zA-Z0-9]/g, '');
+  /* o código vem em ?t=; também aceita ?p=, #t= e o código colado depois de um ? ou & a mais (link copiado ou quebrado na mensagem) */
+  var tok = (function () { var q = new URLSearchParams(location.search), h = new URLSearchParams(String(location.hash || '').replace(/^#/, '')), v = q.get('t') || q.get('p') || h.get('t') || h.get('p') || '';
+    if (!v) { var hr = location.href; try { hr = decodeURIComponent(hr); } catch (e) { } var m = /[?&#;](?:amp;)?(?:t|p)(?:=|%3D)([a-zA-Z0-9]{20,})/.exec(hr); if (m) v = m[1]; }
+    return String(v).replace(/[^a-zA-Z0-9]/g, ''); })();
   if (tok.length < 20) { erro('link'); return; }
   fetch(BASE + tok + '?key=' + KEY).catch(function () { throw new Error('rede'); }).then(function (r) { if (r.status === 404) throw new Error('404'); if (!r.ok) throw new Error('http'); return r.json(); }).then(function (doc) {
     var f = doc.fields || {}, p = {}; Object.keys(f).forEach(function (k) { p[k] = val(f[k]); });

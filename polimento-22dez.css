@@ -1,0 +1,172 @@
+/* NEXUM · acabamento do site de vendas (22/12/2026).
+   Mesmo site, mesmas cores, mesmas seções e mesma ordem: só ajustes de acabamento.
+   Para voltar: tirar a linha <link ... polimento-22dez.css> das páginas (e de _fonte-blog/gerar.py). */
+:root{--sh-c:0 1px 2px rgba(14,26,74,.04),0 12px 30px -18px rgba(14,26,74,.22);--sh-c2:0 2px 6px rgba(14,26,74,.06),0 26px 54px -26px rgba(14,26,74,.32)}
+html body{text-rendering:optimizeLegibility}
+
+/* ---------- menu do topo: não corta mais o botão Comprar agora ---------- */
+@media(max-width:1600px){html body .topo nav a[href="#comparar"],html body .topo nav a[href="#selecao"]{display:none}}
+@media(max-width:1480px){html body .topo nav a[href="#suporte"]{display:none}}
+@media(max-width:1320px){html body .topo nav a[href="#duvidas"]{display:none}}
+@media(max-width:1180px){html body .topo nav a[href="#recrutamento"]{display:none}}
+html body .topo nav a{position:relative;transition:color .15s}
+html body .topo nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+html body .topo nav a:hover::after{transform:scaleX(1)}
+html body .topo .btn{min-height:44px}
+
+/* ---------- títulos com a mesma escala em todas as seções ---------- */
+html body .tit{margin-bottom:44px}
+html body .tit h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em}
+html body .tit p{max-width:62ch;line-height:1.6}
+html body .tag{letter-spacing:.02em}
+/* duas faixas seguidas da mesma cor ganham uma linha fina entre elas */
+html body .faixa.cz + .faixa.cz,html body .faixa.cz + .dg22,html body .dg22 + .faixa.cz{border-top:1px solid var(--line)}
+html body .faixa:not(.cz):not(.rs):not(.npay):not([hidden]) + .faixa:not(.cz):not(.rs):not(.npay){border-top:1px solid var(--line)}
+
+/* ---------- botões padronizados ---------- */
+html body .btn{min-height:48px;border-radius:12px;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
+html body .btn:not(.cl):not(.br):not(.ln){box-shadow:0 8px 20px -12px rgba(31,95,232,.7)}
+html body .btn:hover{transform:translateY(-1px)}
+html body .btn:active{transform:none}
+
+/* ---------- cartões com a mesma borda, canto e sombra ---------- */
+html body .plano,html body .qp,html body .calc,html body .cc2,html body .cp-wrap,html body .ad,html body .depo,html body .st-p,html body .st-l li{box-shadow:var(--sh-c)}
+html body .janela,html body .v30,html body .preco-rs{box-shadow:var(--sh-c2)}
+html body .plano{border-radius:20px}
+html body .plano.dest{box-shadow:0 0 0 4px rgba(31,95,232,.08),var(--sh-c2)}
+html body .rec li::before{width:7px;height:7px;border-radius:50%;top:10px}
+html body .rec .ic{box-shadow:inset 0 0 0 1px rgba(31,95,232,.12)}
+
+/* ---------- garantias abaixo da calculadora: título e texto um embaixo do outro ---------- */
+html body .gar > div{display:flex;gap:12px;align-items:flex-start}
+html body .gar > div > div{display:block}
+html body .gar b{display:block;line-height:1.3;margin-bottom:3px}
+html body .gar span{display:block;line-height:1.45}
+
+/* ---------- diagnóstico alinhado com as outras seções ---------- */
+html body .dg22{padding:96px 0}
+html body .dg22 .w{width:min(1180px,100% - 48px);max-width:none;padding:0}
+html body .dg22 h2{font-family:var(--fd);font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;margin-bottom:12px}
+html body .dg22 .sub{font-size:18.5px;max-width:62ch;margin-bottom:28px}
+html body .dg22 #dg22-w{max-width:860px}
+
+/* ---------- tabela comparativa: primeira coluna fixa ao rolar no celular ---------- */
+html body .cp th:first-child{position:sticky;left:0;z-index:1}
+@media(max-width:760px){html body .cp th:first-child{box-shadow:6px 0 12px -8px rgba(14,26,74,.25)}}
+
+/* ---------- perguntas frequentes ---------- */
+html body .faq summary{transition:color .15s}
+html body .faq summary:hover{color:var(--blue)}
+
+/* ---------- rodapé organizado ---------- */
+html body .rod{padding:44px 0 34px}
+html body .rod .w + .w{justify-content:flex-start;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;margin-top:20px!important}
+html body .rod a{transition:color .15s}
+html body .rod a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+html body .rod nav{gap:12px 22px}
+
+/* ---------- celular ---------- */
+@media(max-width:560px){
+  html body .hero .acoes{flex-direction:column;align-items:stretch}
+  html body .hero .acoes .btn{width:100%}
+  html body .fim .acoes{flex-direction:column;align-items:stretch;max-width:360px;margin-left:auto;margin-right:auto}
+  html body .pq .w{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  html body .pq .w::-webkit-scrollbar{display:none}
+  html body .pq a.pq-l,html body .pq b{flex:none;white-space:nowrap}
+  html body .tit{margin-bottom:32px}
+  html body .dg22{padding:72px 0}
+  html body .rod nav{gap:10px 18px}
+}
+@media(prefers-reduced-motion:reduce){html body .btn:hover{transform:none}}
+
+/* ===== Rodada 2 (pedido dela às 19:22: "dá para melhorar mais") ===== */
+/* mais respiro e títulos mais fortes */
+html body .faixa{padding:112px 0}
+html body .tit{margin-bottom:56px}
+html body .tit h2{font-size:clamp(34px,4vw,52px);line-height:1.04;letter-spacing:-.035em}
+html body .tit h2::before{content:"";display:block;width:40px;height:4px;border-radius:4px;margin:0 0 22px;background:linear-gradient(90deg,var(--blue),var(--sky))}
+html body .tit .tag + h2::before{margin-top:18px}
+html body .tit p{font-size:19px;color:var(--ink2)}
+
+/* abertura com mais impacto: mesmas cores, título maior, textura sutil e brilho */
+html body .hero{background:radial-gradient(60% 70% at 82% 8%,rgba(54,163,255,.28) 0%,rgba(54,163,255,0) 60%),radial-gradient(110% 120% at 85% 10%,#163E9E 0%,#0A2A72 40%,#061A4B 100%)}
+html body .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(75% 85% at 70% 35%,#000 25%,transparent 80%);mask-image:radial-gradient(75% 85% at 70% 35%,#000 25%,transparent 80%)}
+html body .hero .w{position:relative;z-index:1;padding:104px 0 116px}
+html body .hero h1{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.04em}
+html body .hero .sub{font-size:20px;line-height:1.55;color:rgba(255,255,255,.82)}
+html body .hero .acoes .btn{min-height:54px;padding:0 26px;font-size:16.5px}
+html body .hero .sel span{color:rgba(255,255,255,.78)}
+html body .fone{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 50px 90px -30px rgba(0,0,0,.7)}
+html body .aviso{border:1px solid rgba(14,26,74,.06);box-shadow:0 22px 44px -18px rgba(3,12,40,.55)}
+
+/* botões: mesma cor azul, com brilho sutil */
+html body .btn:not(.cl):not(.br):not(.ln){background:linear-gradient(180deg,#2C6BF0,#1F5FE8 55%,#1A55D6);border-color:#1A55D6;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 10px 22px -12px rgba(31,95,232,.85)}
+html body .btn:not(.cl):not(.br):not(.ln):hover{background:linear-gradient(180deg,#245FE2,#1A55D6 55%,#164ABF)}
+html body .btn.br{box-shadow:0 12px 26px -14px rgba(0,0,0,.55)}
+html body .btn.cl{box-shadow:0 1px 2px rgba(14,26,74,.06)}
+html body .btn:focus-visible{outline:3px solid rgba(54,163,255,.6);outline-offset:3px}
+
+/* "O que muda": ícones de certo e errado em cada item */
+html body .ad{border-radius:24px;box-shadow:var(--sh-c2)}
+html body .ad h3{font-size:13px!important;letter-spacing:.12em;text-transform:uppercase;font-family:var(--ft)!important;font-weight:700}
+html body .ad li{position:relative;padding-left:34px;border-bottom-style:solid}
+html body .ad li::before{content:"";position:absolute;left:0;top:13px;width:22px;height:22px;border-radius:50%;background-position:center;background-repeat:no-repeat;background-size:12px}
+html body .ad .an li::before{background-color:#FDECEC;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C8341F' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E")}
+html body .ad .dp li::before{background-color:#E6F6EE;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F8A5F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+html body .ad .dp{background:linear-gradient(180deg,#F7FAFF,#fff 40%)}
+
+/* recursos: cada área num cartão */
+html body .rec{border-top:0;display:grid;gap:18px}
+html body .rec article{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px 36px;box-shadow:var(--sh-c);transition:box-shadow .2s,transform .2s,border-color .2s}
+html body .rec article:hover{box-shadow:var(--sh-c2);transform:translateY(-2px);border-color:#D5DDF0}
+html body .rec .ic{background:linear-gradient(180deg,#F1F5FF,#E4ECFF);border:1px solid #D9E3FB;box-shadow:none}
+html body .rec h3{font-size:24px;letter-spacing:-.02em}
+
+/* passos: número dentro de um selo */
+html body .passos div{background:#fff;border:1px solid var(--line);border-top:0;border-radius:22px;padding:32px 30px;box-shadow:var(--sh-c);position:relative;overflow:hidden}
+html body .passos div::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--sky))}
+html body .passos div::before{display:grid!important;place-items:center;width:48px;height:48px;border-radius:14px;font-size:22px!important;color:#fff!important;background:linear-gradient(180deg,#2C6BF0,#1A55D6);box-shadow:0 10px 20px -10px rgba(31,95,232,.8);margin-bottom:20px!important}
+
+/* suporte e segurança: cartões com faixa azul no topo */
+html body .seg > div{background:#fff;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:20px;padding:26px 24px;box-shadow:var(--sh-c);position:relative;overflow:hidden}
+html body .seg > div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--blue),var(--sky))}
+html body .seg b{font-family:var(--fd);font-size:18px;letter-spacing:-.01em}
+
+/* dúvidas em cartões */
+html body .faq{max-width:880px}
+html body .faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:2px 24px;margin:0 0 12px;transition:border-color .2s,box-shadow .2s}
+html body .faq details[open]{border-color:#C9D7F7;box-shadow:var(--sh-c)}
+
+/* planos */
+html body .plano{padding:34px 28px}
+html body .plano .v{letter-spacing:-.04em}
+html body .plano.dest{border:1.5px solid var(--blue);background:linear-gradient(180deg,#F5F8FF,#fff 30%)}
+html body .plano .selo{box-shadow:0 8px 18px -8px rgba(31,95,232,.7)}
+html body .qp,html body .calc,html body .cc2,html body .cp-wrap{border-radius:24px}
+
+/* indique e chamada final */
+html body .ind ol li{border-bottom:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;box-shadow:0 1px 2px rgba(14,26,74,.04)}
+html body .fim{position:relative;overflow:hidden;padding:120px 0}
+html body .fim::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(60% 80% at 50% 30%,#000 20%,transparent 80%);mask-image:radial-gradient(60% 80% at 50% 30%,#000 20%,transparent 80%)}
+html body .fim .w{position:relative}
+html body .fim h2{font-size:clamp(36px,4.8vw,58px);letter-spacing:-.035em;line-height:1.04}
+
+/* celular */
+@media(max-width:760px){
+  html body .faixa{padding:76px 0}
+  html body .tit{margin-bottom:36px}
+  html body .tit h2::before{margin-bottom:16px;width:32px}
+  html body .hero .w{padding:56px 0 64px}
+  html body .hero .sub{font-size:18px}
+  html body .rec article{padding:26px 22px;border-radius:20px}
+  html body .rec h3{font-size:21px}
+  html body .passos div{padding:26px 22px}
+  html body .faq details{padding:2px 18px}
+  html body .fim{padding:84px 0}
+}
+/* selo "Serviço da NEXUM" com o mesmo estilo dos outros selos */
+html body .tit .tag{display:inline-flex;align-items:center;background:#EAF1FF;color:var(--blue-d);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px}
+/* com "reduzir movimento" ligado no aparelho, os avisos da abertura ficavam invisíveis */
+@media(prefers-reduced-motion:reduce){html body .aviso{opacity:1!important}}
+/* "Qual plano é o meu?": a faixa azul vazia some até a pessoa responder */
+html body .qp-r[hidden]{display:none!important}

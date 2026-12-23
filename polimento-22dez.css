@@ -234,3 +234,30 @@ html body #videos .v30{border-radius:22px;box-shadow:0 30px 70px rgba(6,26,75,.1
 html body #videos .v30 video{background:#041238}
 html body #videos .v30 figcaption{padding:16px 22px 20px}
 html body #videos .v30 b{font-family:var(--fd);font-size:18px}
+
+/* ===== Rodada 4 (23/12): topo das páginas internas compacto e sóbrio ===== */
+/* letras menos apertadas no título da página inicial */
+html body#topo .hero h1{letter-spacing:-.03em;line-height:1.04}
+/* páginas internas (guia, comparativo, cidades, segmentos, demonstração, 5x2) */
+html body:not(#topo) .hero:has(> .w){padding:52px 0 48px}
+html body:not(#topo) .hero::before{-webkit-mask-image:radial-gradient(60% 90% at 85% 20%,#000 10%,transparent 75%);mask-image:radial-gradient(60% 90% at 85% 20%,#000 10%,transparent 75%)}
+html body:not(#topo) .hero .w{padding:0}
+html body:not(#topo) .hero .tag{font-size:13px;padding:5px 12px;margin-bottom:14px;letter-spacing:.01em}
+html body:not(#topo) .hero h1{font-size:clamp(28px,3.2vw,42px);line-height:1.14;letter-spacing:-.02em;font-weight:800;max-width:30ch;margin:0 0 12px}
+html body:not(#topo) .hero p{font-size:17.5px;line-height:1.6;max-width:62ch;margin:0 0 22px}
+html body:not(#topo) .hero .acoes .btn{min-height:48px;padding:0 22px;font-size:15.5px}
+html body:not(#topo) .hero .busca input{height:54px;font-size:16.5px;border-radius:14px}
+html body:not(#topo) .hero .busca .ic{top:16px}
+html body:not(#topo) .hero .pop{margin-top:14px}
+html body:not(#topo) .hero .pop button{padding:6px 13px;font-size:14px}
+html body:not(#topo) .hero .num{margin-top:22px}
+html body:not(#topo) .hero .num b{font-size:24px}
+@media(max-width:760px){
+  html body:not(#topo) .hero:has(> .w){padding:32px 0 30px}
+  html body:not(#topo) .hero h1{font-size:27px;line-height:1.16}
+  html body:not(#topo) .hero p{font-size:16px;margin-bottom:18px}
+}
+/* comparativo: o cabeçalho da tabela descia 68px e cobria a primeira linha */
+html body .cmp-w .cmp{margin-top:0}
+html body .cmp-w .cmp thead th{position:static}
+@media(max-width:760px){html body:not(#topo) .hero .num{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:13px;margin-top:18px}html body:not(#topo) .hero .num b{font-size:21px}}

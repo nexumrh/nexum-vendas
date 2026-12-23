@@ -186,7 +186,7 @@ def cabeca(titulo, desc, canon, img, tipo, extra_css, ld):
             '<meta property="og:type" content="%s"><meta property="og:site_name" content="NEXUM RH"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="%s">'
             '<meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">\n'
-            '%s%s<meta name="theme-color" content="#061A4B">\n<style>%s%s</style>\n%s\n%s\n<link rel="stylesheet" href="/polimento-22dez.css?v=20261222c">\n</head>') % (
+            '%s%s<meta name="theme-color" content="#061A4B">\n<style>%s%s</style>\n%s\n%s\n<link rel="stylesheet" href="/polimento-22dez.css?v=20261223a">\n</head>') % (
         e(titulo), e(desc), canon, tipo, e(titulo), e(desc), canon, img, e(titulo), e(desc), img,
         ICONES, FONTES_G, CSS, extra_css, ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False).replace('</', '<\\/') for x in ld), AC41)
 

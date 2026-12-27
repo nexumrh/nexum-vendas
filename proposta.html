@@ -129,7 +129,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}th{text
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function brl(v) { return (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
   function dt(s) { var d = new Date(s); if (isNaN(d)) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; } return d.toLocaleDateString('pt-BR'); }
-  function val(f) { if (!f) return null; if ('stringValue' in f) return f.stringValue; if ('integerValue' in f) return +f.integerValue; if ('doubleValue' in f) return f.doubleValue; if ('booleanValue' in f) return f.booleanValue; if ('timestampValue' in f) return f.timestampValue; if ('mapValue' in f) { var o = {}, fs = f.mapValue.fields || {}; Object.keys(fs).forEach(function (k) { o[k] = val(fs[k]); }); return o; } return null; }
+  function val(f) { if (!f) return null; if ('stringValue' in f) return f.stringValue; if ('integerValue' in f) return +f.integerValue; if ('doubleValue' in f) return f.doubleValue; if ('booleanValue' in f) return f.booleanValue; if ('timestampValue' in f) return f.timestampValue; if ('mapValue' in f) { var o = {}, fs = f.mapValue.fields || {}; Object.keys(fs).forEach(function (k) { o[k] = val(fs[k]); }); return o; } if ('arrayValue' in f) return (f.arrayValue.values || []).map(val); return null; }
   /* telas de link com problema: o que é a página, por que não abriu e o que fazer */
   function erro(tipo) {
     var wa = function (m) { return { rotulo: 'Falar com a NEXUM no WhatsApp', href: NXE.wa(m + ' Endereço: ' + NXE.aqui()), estilo: 'wa', icone: 'wa' }; };
@@ -201,8 +201,52 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}th{text
     };
   }
 
+  /* ---------- 27/12: proposta pronta do Painel do Dono (tipo 'nova'): valor de cada mês e aceite pelo link ---------- */
+  var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  function mesBR(m) { var a = String(m || '').split('-'); return a.length === 2 ? MESES[+a[1] - 1] + '/' + a[0] : ''; }
+  function aceitaHtml(nome, quando) { return '<div class="mud-ok">' + ICO_FEITO + '<div><b>Proposta aceita' + (nome ? ' por ' + esc(nome) : '') + '</b>' + (quando ? 'Em ' + esc(new Date(quando).toLocaleString('pt-BR').slice(0, 17)) + '. ' : '') + 'Nada foi cobrado. A NEXUM vai te mandar o contrato e o link de pagamento pelo WhatsApp ou pelo e-mail.</div></div>'; }
+  function mostrarNova(p) {
+    var venceu = false; if (p.validade) { var vd = new Date(String(p.validade).length === 10 ? p.validade + 'T23:59:59-03:00' : p.validade); venceu = !isNaN(vd) && vd < new Date(); }
+    var pl = PLANOS[p.plano] || null, itens = Array.isArray(p.itens) ? p.itens : [], cada = Array.isArray(p.cada) ? p.cada : [], aceita = p.aceita && p.aceita.em;
+    document.title = 'Proposta NEXUM' + (p.numero ? ' ' + p.numero : '');
+    var h = '<h1>Proposta para ' + esc(p.empresa || p.contato || 'você') + '</h1><p class="sub">' + (p.numero ? 'Nº ' + esc(p.numero) + ' · ' : '') + 'Enviada em ' + esc(dt(p.criadoEm)) + (p.criadoPor ? ' por ' + esc(p.criadoPor) : '') + '</p>';
+    if (aceita) h += aceitaHtml(p.aceita.nome, p.aceita.em);
+    else if (venceu) h += '<div class="aviso">' + ICO_AV + '<div>Esta proposta valia até ' + esc(dt(p.validade)) + '. Os valores podem ter mudado: peça uma atualização para quem te enviou.</div></div>';
+    h += '<dl class="dl">' + (p.empresa ? '<dt>Empresa</dt><dd>' + esc(p.empresa) + '</dd>' : '') + (p.contato ? '<dt>Contato</dt><dd>' + esc(p.contato) + '</dd>' : '') + (pl ? '<dt>Plano</dt><dd>' + esc(pl[0]) + (p.funcionarios ? ' · ' + esc(p.funcionarios) + ' funcionário(s)' : '') + '</dd>' : '') + '<dt>Contratação</dt><dd>' + (p.fidelidade ? 'Plano Fidelidade de ' + esc(p.fielMeses || 12) + ' meses' : 'Mensal') + '</dd>' + (p.validade && !venceu && !aceita ? '<dt>Válida até</dt><dd>' + esc(dt(p.validade)) + '</dd>' : '') + '</dl>';
+    h += '<table><thead><tr><th>O que está incluído</th><th style="text-align:right">Valor</th></tr></thead><tbody>' + itens.map(function (x) { return '<tr><td><b>' + esc(x.n) + '</b><small style="display:block;color:#5B6782;font-size:13px">' + esc(x.d) + '</small></td><td style="text-align:right;white-space:nowrap">' + (x.tipo === 'demanda' ? 'sob demanda' : brl(x.v) + (x.tipo === 'mensal' ? '<small style="display:block;color:#5B6782;font-size:12px">por mês</small>' : '<small style="display:block;color:#5B6782;font-size:12px">uma vez</small>')) + '</td></tr>'; }).join('') + '</tbody></table>';
+    h += '<div class="tot"><div><span>Mensalidade</span><b>' + brl(p.mensal) + '</b></div>' + (p.desconto > 0 ? '<div><span>Desconto</span><b>' + String(p.desconto).replace('.', ',') + '%' + (p.descMeses ? ' nos ' + (p.descMeses === 1 ? 'primeiro mês' : p.descMeses + ' primeiros meses') : '') + '</b></div>' : '') + (p.descMeses && p.mensalDepois && p.mensalDepois !== p.mensal ? '<div><span>Depois</span><b>' + brl(p.mensalDepois) + ' por mês</b></div>' : '') + (p.unicos ? '<div><span>Extras no primeiro mês</span><b>' + brl(p.unicos) + '</b></div>' : '') + '<div class="g"><span>Total em ' + esc(p.meses || cada.length) + ' meses</span>' + brl(p.total) + '</div></div>';
+    if (cada.length) h += '<details class="obs" style="white-space:normal" ' + (cada.length <= 12 ? 'open' : '') + '><summary style="cursor:pointer;font-weight:700">Valor de cada mês</summary><table style="margin:10px 0 0"><thead><tr><th>Mês</th><th style="text-align:right">Mensalidade</th><th style="text-align:right">Total</th></tr></thead><tbody>' + cada.map(function (c) { return '<tr><td>' + esc(mesBR(c.m)) + '</td><td style="text-align:right">' + brl(c.v) + (c.x ? ' + ' + brl(c.x) : '') + '</td><td style="text-align:right"><b>' + brl(c.t) + '</b></td></tr>'; }).join('') + '</tbody></table></details>';
+    var cond = ['Pagamento pelo NEXUM PAY, por PIX, boleto ou cartão.', p.fidelidade ? 'No Plano Fidelidade, sair antes do fim do prazo gera multa igual às mensalidades que faltam, como no contrato do Plano Fidelidade.' : 'Contratação mensal, nas condições do contrato de uso do NEXUM RH.', 'Aceitar esta proposta não gera cobrança. Depois do aceite, a NEXUM manda o contrato e o link de pagamento.'];
+    h += '<ul class="mud-l">' + cond.map(function (c) { return '<li>' + ICO_OK + '<span>' + c + '</span></li>'; }).join('') + '</ul>';
+    if (p.obs) h += '<div class="obs">' + esc(p.obs) + '</div>';
+    if (!aceita && !venceu) h += '<form class="mud-f" id="nv-f" novalidate><h2>Aceitar a proposta</h2><div><label for="nv-n">Seu nome completo</label><input type="text" id="nv-n" autocomplete="name" maxlength="120" required></div>'
+      + '<div class="mud-g"><div><label for="nv-c">CPF</label><input type="text" id="nv-c" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required></div><div><label for="nv-g">Cargo (opcional)</label><input type="text" id="nv-g" maxlength="60" placeholder="Ex.: sócio, gerente"></div></div>'
+      + '<label class="mud-ck"><input type="checkbox" id="nv-a"><span>Li e aceito esta proposta e tenho poderes para representar a empresa. Sei que o aceite não gera cobrança.</span></label>'
+      + '<div class="mud-er" id="nv-e" role="alert" aria-live="polite"></div><button class="btn" type="submit" id="nv-b">Aceitar a proposta</button>'
+      + '<p class="nota" style="margin:0">Ao aceitar, guardamos o seu nome, o CPF, a data, a hora, o endereço de internet (IP) e o aparelho, como prova do aceite (LGPD, art. 7º, V). Dúvidas: responda a mensagem de quem te enviou o link.</p></form>';
+    cx.innerHTML = h;
+    var f = document.getElementById('nv-f'); if (!f) return;
+    var c = document.getElementById('nv-c'); c.oninput = function () { c.value = cpfFmt(c.value); };
+    f.onsubmit = function (e) {
+      e.preventDefault(); var er = document.getElementById('nv-e'), b = document.getElementById('nv-b'), nome = document.getElementById('nv-n').value.trim().replace(/\s+/g, ' ');
+      er.textContent = '';
+      if (nome.length < 5 || nome.indexOf(' ') < 0) { er.textContent = 'Digite o seu nome completo.'; document.getElementById('nv-n').focus(); return; }
+      if (!cpfOk(c.value)) { er.textContent = 'CPF inválido. Confira os números.'; c.focus(); return; }
+      if (!document.getElementById('nv-a').checked) { er.textContent = 'Marque que leu e aceita a proposta.'; return; }
+      b.disabled = true; b.textContent = 'Enviando o aceite…';
+      fetch(SRV + '/api/proposta/assinar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: tok, nome: nome, cpf: c.value.replace(/\D/g, ''), cargo: document.getElementById('nv-g').value.trim(), aceite: true }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error((j.error && (j.error.message || j.error)) || j.erro || 'Não foi possível enviar o aceite agora. Tente de novo em instantes.'); return j; }); })
+        .then(function (j) { f.outerHTML = aceitaHtml(j.ja ? '' : nome, j.aceitaEm); window.scrollTo(0, 0); })
+        .catch(function (x) { b.disabled = false; b.textContent = 'Aceitar a proposta'; var m = x && x.message || String(x);
+          if (/não é de mudança de plano|Rota não encontrada/i.test(m)) { var wa = NXE.wa('Olá! Sou ' + nome + (p.empresa ? ', da ' + p.empresa : '') + '. Li e aceito a proposta ' + (p.numero || '') + ' da NEXUM. Endereço: ' + NXE.aqui());
+            er.innerHTML = 'O aceite por esta página ainda não está liberado. Toque no botão abaixo para avisar a NEXUM pelo WhatsApp que você aceita.<br><a class="btn" style="margin-top:10px;background:#128C4A" href="' + esc(wa) + '" target="_blank" rel="noopener">Avisar a NEXUM pelo WhatsApp</a>'; return; }
+          er.textContent = x && x.name === 'TypeError' ? 'Sem conexão com a internet. Confira e tente de novo.' : m; });
+    };
+  }
+
   function mostrar(p) {
     if (p.tipo === 'mudanca') return mostrarMudanca(p);
+    if (p.tipo === 'nova') return mostrarNova(p);
     var soRs = p.plano === 'recrutamento', pl = PLANOS[p.plano] || null, itens = [];
     if (!soRs && pl) itens.push(['NEXUM RH · Plano ' + pl[0], pl[1]]);
     if (p.rs || soRs) itens.push(['NEXUM Recrutamento e Seleção', soRs ? 'contratado à parte' : 'contratado à parte, para usar com o plano']);

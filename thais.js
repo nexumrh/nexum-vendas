@@ -146,7 +146,7 @@
     var c = T.cad, p = PL[c.tam] || PL.profissional, S = function (v) { return { stringValue: String(v) }; };
     var resumo = ('Cadastro pela Thaís para o teste grátis. E-mail: ' + c.email + (c.cnpj ? ' · CNPJ: ' + c.cnpj : '') + ' · Plano indicado: ' + p[0]).slice(0, 480);
     var conv = (SV().msgs || []).slice(-30).map(function (m) { return { mapValue: { fields: { r: S(m.role === 'user' ? 'u' : 'b'), t: S(String(m.content).slice(0, 900)) } } }; });
-    var corpo = { fields: { nome: S(c.nome), whatsapp: S(c.tel), empresa: S(c.emp), funcionarios: S({ essencial: 'até 10', profissional: '11 a 50', empresa: 'mais de 50' }[c.tam] || ''), resumo: S(resumo), plano: S(p[0]), status: S('novo'), origem: S('Thaís: cadastro do teste grátis'), em: S(new Date().toISOString()), conversa: { arrayValue: { values: conv } } } };
+    var corpo = { fields: { nome: S(c.nome), whatsapp: S(c.tel), empresa: S(c.emp), funcionarios: S({ essencial: 'até 10', profissional: '11 a 50', empresa: 'mais de 50' }[c.tam] || ''), resumo: S(window.NX_CANAL27_RES ? NX_CANAL27_RES(resumo, 495) : resumo), plano: S(p[0]), status: S('novo'), origem: S('Thaís: cadastro do teste grátis'), em: S(new Date().toISOString()), conversa: { arrayValue: { values: conv } } } };
     try { var ind = typeof INDIC === 'function' ? INDIC() : ''; if (ind) corpo.fields.indicadoPor = S(String(ind).slice(0, 59)); } catch (e) { }
     return fetch(FS + 'leads?key=' + KEYF, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }).then(function (r) { return r.ok; }).catch(function () { return false; });
   }

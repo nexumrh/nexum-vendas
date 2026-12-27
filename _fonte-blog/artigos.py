@@ -9,7 +9,7 @@ def A(slug, titulo, cat, norma, desc, lead, resumo, secoes, faq=(), fontes=(), t
     ART.append(dict(slug=slug, titulo=titulo, cat=cat, norma=norma, desc=desc, lead=lead, resumo=list(resumo), secoes=list(secoes),
                     faq=list(faq), fontes=list(fontes), tags=tags, novo=novo, destaque=destaque, pub=pub, cta=cta))
 
-HOJE = '2026-12-15'
+HOJE = '2026-12-27'
 
 # ======================================================================
 # JORNADA E PONTO
@@ -309,18 +309,45 @@ A('abono-pecuniario-vender-ferias', 'Abono pecuniário: vender 10 dias de féria
 # ======================================================================
 # SALÁRIO E BENEFÍCIOS
 # ======================================================================
+A('salario-minimo-2027', 'Salário mínimo 2027: R$ 1.743 por mês', 'Salário e benefícios',
+  'Decreto 13.219/2026; CF, art. 7º, IV', 'O salário mínimo nacional é de R$ 1.743,00 por mês desde 1º de janeiro de 2027, ou R$ 58,10 por dia e R$ 8,30 por hora (R$ 8,72 a partir de 16/12/2027).',
+  'Desde 1º de janeiro de 2027 o salário mínimo nacional é de R$ 1.743,00 por mês. O valor diário é de R$ 58,10. O valor por hora é de R$ 8,30 até 15 de dezembro de 2027 e de R$ 8,72 a partir de 16 de dezembro de 2027, por causa da jornada menor da EC 141/2026.',
+  ['R$ 1.743,00 por mês desde 01/01/2027 (Decreto 13.219/2026).', 'R$ 58,10 por dia.', 'R$ 8,30 por hora até 15/12/2027 (divisor 210) e R$ 8,72 a partir de 16/12/2027 (divisor 200).', 'O piso da convenção coletiva ou o piso estadual, se maior, vale para a categoria.', 'A folha de dezembro de 2026 ainda usa o mínimo de 2026; a de janeiro de 2027 já usa o novo.'],
+  [('O que diz a norma', ['O Decreto 13.219, de 23 de dezembro de 2026, publicado em edição extra do Diário Oficial, fixou o salário mínimo a partir de 1º de janeiro de 2027 em R$ 1.743,00 por mês e R$ 58,10 por dia (art. 1º, § 1º).',
+      'O valor por hora segue os divisores do Decreto 13.173/2026 (art. 1º, § 2º):',
+      '- **De 01/01/2027 a 15/12/2027:** R$ 8,30 por hora, com divisor 210 (jornada de 42 horas por semana).',
+      '- **A partir de 16/12/2027:** R$ 8,72 por hora, com divisor 200 (jornada de 40 horas por semana).',
+      'A Constituição proíbe pagar menos que o mínimo a quem recebe salário fixo (art. 7º, IV e VII).']),
+   ('O que a empresa precisa fazer em janeiro', ['- Reajuste para R$ 1.743,00 quem ganha menos que isso com jornada integral, valendo a partir de 01/01/2027.',
+      '- Confira os pisos da convenção coletiva: nenhum piso pode ficar abaixo do mínimo.',
+      '- Aprendiz e jornada parcial: o salário proporcional usa o valor por hora de R$ 8,30.',
+      '- Informe a alteração de salário no eSocial pelo evento S-2206, junto com a folha.',
+      '- Feche a folha de dezembro de 2026 com o mínimo antigo: o novo só vale a partir de janeiro.']),
+   ('Onde o mínimo entra na folha', ['- [[insalubridade|Insalubridade]]: 10%, 20% ou 40% do salário mínimo, ou seja, R$ 174,30, R$ 348,60 ou R$ 697,20 em 2027.',
+      '- **INSS:** a primeira faixa da tabela de contribuição do empregado vai até um salário mínimo, com alíquota de 7,5% (EC 103/2019, art. 28). As outras faixas e o teto de 2027 saem em portaria do governo em janeiro.',
+      '- [[jovem-aprendiz|Aprendiz]]: no mínimo o salário mínimo por hora.', '- [[trabalho-intermitente|Intermitente]]: valor da hora não inferior ao do mínimo.']),
+   ('Mínimo, piso estadual e piso da categoria', ['- **Salário mínimo nacional:** o menor valor que pode ser pago no país.',
+      '- **Piso estadual:** alguns estados têm piso regional maior que o nacional.', '- **Piso da categoria:** a convenção coletiva dos comerciários costuma fixar um piso maior. Pela [[lei-do-comerciario|Lei 12.790/2013]], o piso do comerciário é definido em convenção ou acordo coletivo.',
+      'Vale sempre o maior deles. O valor de 2026 está em [[salario-minimo-2026|salário mínimo 2026]].'])],
+  faq=[('Por que o valor por hora muda em dezembro de 2027?', 'Porque a jornada normal cai de 42 para 40 horas por semana em 16/12/2027 (EC 141/2026). Com o mesmo salário mensal e menos horas, o divisor passa de 210 para 200 e a hora fica em R$ 8,72.'),
+       ('Quem trabalha meio período pode ganhar menos que o mínimo?', 'Pode receber o mínimo proporcional às horas trabalhadas, com base no valor por hora de R$ 8,30 (R$ 8,72 a partir de 16/12/2027), desde que a jornada reduzida esteja no contrato.'),
+       ('A folha de dezembro de 2026 já usa o valor novo?', 'Não. O decreto vale a partir de 1º de janeiro de 2027. A folha de dezembro de 2026 e o 13º de 2026 continuam com o mínimo de R$ 1.621,00.')],
+  fontes=[('Decreto 13.219/2026', D13219), ('Constituição Federal, art. 7º, IV', CF)],
+  tags='salario minimo 2027 1743 1.743 valor dia hora piso reajuste', novo=True, pub=HOJE, cta='folha')
+
 A('salario-minimo-2026', 'Salário mínimo 2026: R$ 1.621 por mês', 'Salário e benefícios',
   'Decreto 12.797/2025; CF, art. 7º, IV', 'O salário mínimo nacional é de R$ 1.621,00 por mês desde 1º de janeiro de 2026, ou R$ 54,04 por dia e R$ 7,37 por hora.',
-  'Desde 1º de janeiro de 2026 o salário mínimo nacional é de R$ 1.621,00 por mês. O valor diário é de R$ 54,04 e o valor por hora, de R$ 7,37.',
+  'Em 2026 o salário mínimo nacional foi de R$ 1.621,00 por mês, R$ 54,04 por dia e R$ 7,37 por hora. Desde 1º de janeiro de 2027 vale o salário mínimo de 2027, de R$ 1.743,00.',
   ['R$ 1.621,00 por mês desde 01/01/2026 (Decreto 12.797/2025).', 'R$ 54,04 por dia e R$ 7,37 por hora.', 'O piso da convenção coletiva ou o piso estadual, se maior, vale para a categoria.', 'Serve de base para o adicional de insalubridade.'],
-  [('O que diz a norma', ['O Decreto 12.797/2025 fixou o salário mínimo a partir de 1º de janeiro de 2026 em R$ 1.621,00 mensais, R$ 54,04 diários e R$ 7,37 por hora. A Constituição proíbe pagar menos que o mínimo a quem recebe salário fixo (art. 7º, IV e VII).']),
+  [('Em 2027', ['Desde 01/01/2027 vale o [[salario-minimo-2027|salário mínimo de 2027]], de R$ 1.743,00 por mês, R$ 58,10 por dia e R$ 8,30 por hora.']),
+   ('O que diz a norma', ['O Decreto 12.797/2025 fixou o salário mínimo a partir de 1º de janeiro de 2026 em R$ 1.621,00 mensais, R$ 54,04 diários e R$ 7,37 por hora. A Constituição proíbe pagar menos que o mínimo a quem recebe salário fixo (art. 7º, IV e VII).']),
    ('Mínimo, piso estadual e piso da categoria', ['- **Salário mínimo nacional:** o menor valor que pode ser pago no país.',
       '- **Piso estadual:** alguns estados têm piso regional maior que o nacional.', '- **Piso da categoria:** a convenção coletiva dos comerciários costuma fixar um piso maior. Pela [[lei-do-comerciario|Lei 12.790/2013]], o piso do comerciário é definido em convenção ou acordo coletivo.',
       'Vale sempre o maior deles.']),
    ('Onde o mínimo entra na folha', ['- [[insalubridade|Insalubridade]]: 10%, 20% ou 40% do salário mínimo, ou seja, R$ 162,10, R$ 324,20 ou R$ 648,40 em 2026.', '- [[jovem-aprendiz|Aprendiz]]: no mínimo o salário mínimo por hora.', '- [[trabalho-intermitente|Intermitente]]: valor da hora não inferior ao do mínimo.'])],
   faq=[('Quem trabalha meio período pode ganhar menos que o mínimo?', 'Pode receber o mínimo proporcional às horas trabalhadas, com base no valor por hora de R$ 7,37, desde que a jornada reduzida esteja no contrato.')],
   fontes=[('Decreto 12.797/2025', D12797), ('Constituição Federal, art. 7º, IV', CF)],
-  tags='salario minimo 2026 1621 1.621 valor dia hora piso', novo=True, pub=HOJE, cta='folha')
+  tags='salario minimo 2026 1621 1.621 valor dia hora piso', pub='2026-12-15', cta='folha')
 
 A('imposto-de-renda-na-folha-2026', 'Imposto de renda na folha 2026: isenção até R$ 5 mil', 'Salário e benefícios',
   'Lei 15.270/2025; Lei 9.250/1995, art. 3º-A', 'Desde janeiro de 2026, quem ganha até R$ 5.000 por mês não tem imposto de renda retido. Entre R$ 5.000,01 e R$ 7.350 há redução parcial.',
@@ -608,7 +635,7 @@ A('trabalho-intermitente', 'Trabalho intermitente: convocação e pagamento', 'C
   ['Contrato escrito com o valor da hora (art. 452-A).', 'Hora nunca abaixo do valor-hora do salário mínimo ou do que recebem os colegas da mesma função.', 'Convocação com pelo menos 3 dias corridos de antecedência; resposta em 1 dia útil.', 'Ao fim de cada período: salário, férias e 13º proporcionais com um terço, DSR e adicionais.'],
   [('O que diz a lei', ['O art. 452-A exige contrato escrito com o valor da hora de trabalho. O § 1º prevê a convocação por qualquer meio eficaz com pelo menos 3 dias corridos de antecedência; pelo § 2º, o empregado tem 1 dia útil para responder e o silêncio é recusa. A recusa não é insubordinação (§ 3º).',
       'O § 6º manda pagar, ao fim de cada período de prestação de serviço, a remuneração, as férias proporcionais com um terço, o 13º proporcional, o repouso semanal remunerado e os adicionais legais. A empresa recolhe INSS e FGTS sobre esses valores.']),
-   ('Valor da hora em 2026', ['Com o [[salario-minimo-2026|salário mínimo de 2026]], a hora não pode ser menor que R$ 7,37, nem menor que o valor pago aos empregados que fazem a mesma função.']),
+   ('Valor da hora em 2027', ['Com o [[salario-minimo-2027|salário mínimo de 2027]], a hora não pode ser menor que R$ 8,30 até 15/12/2027 e R$ 8,72 a partir de 16/12/2027, nem menor que o valor pago aos empregados que fazem a mesma função. Em 2026 o mínimo por hora era de R$ 7,37.']),
    ('Férias', ['A cada 12 meses, o intermitente tem direito a usufruir 1 mês de férias, período em que não pode ser convocado pela mesma empresa (§ 9º).'])],
   fontes=[('CLT, art. 452-A', clt('452a'))], tags='intermitente contrato intermitente convocacao 3 dias hora freelancer picos', cta='contrato')
 
@@ -672,10 +699,10 @@ A('riscos-psicossociais-nr-1', 'Riscos psicossociais na NR-1: obrigatório desde
   tags='nr-1 nr1 riscos psicossociais saude mental pgr gro assedio burnout estresse 26 de maio', novo=True, pub=HOJE, cta='saude')
 
 A('insalubridade', 'Insalubridade: 10%, 20% ou 40% do salário mínimo', 'Saúde e segurança',
-  'CLT, arts. 189 a 192; NR-15', 'O adicional de insalubridade é de 40%, 20% ou 10% do salário mínimo, conforme o grau apontado em laudo técnico. Em 2026: R$ 648,40, R$ 324,20 ou R$ 162,10.',
+  'CLT, arts. 189 a 192; NR-15', 'O adicional de insalubridade é de 40%, 20% ou 10% do salário mínimo, conforme o grau apontado em laudo técnico. Em 2027: R$ 697,20, R$ 348,60 ou R$ 174,30.',
   'Quem trabalha exposto a agentes nocivos à saúde acima dos limites da NR-15 tem direito ao adicional de insalubridade, calculado sobre o salário mínimo conforme o grau definido em laudo.',
-  ['Grau máximo: 40%. Médio: 20%. Mínimo: 10% (art. 192).', 'Base: salário mínimo. Em 2026: R$ 648,40, R$ 324,20 ou R$ 162,10.', 'Depende de laudo técnico de médico ou engenheiro do trabalho.', 'Não se acumula com a periculosidade: o empregado escolhe um.'],
-  [('O que diz a lei', ['O art. 189 define como insalubres as atividades que expõem o empregado a agentes nocivos à saúde acima dos limites de tolerância. O art. 192 fixa o adicional de 40%, 20% ou 10% do salário mínimo. A NR-15 lista os agentes e os limites.']),
+  ['Grau máximo: 40%. Médio: 20%. Mínimo: 10% (art. 192).', 'Base: salário mínimo. Em 2027: R$ 697,20, R$ 348,60 ou R$ 174,30 (em 2026: R$ 648,40, R$ 324,20 ou R$ 162,10).', 'Depende de laudo técnico de médico ou engenheiro do trabalho.', 'Não se acumula com a periculosidade: o empregado escolhe um.'],
+  [('O que diz a lei', ['O art. 189 define como insalubres as atividades que expõem o empregado a agentes nocivos à saúde acima dos limites de tolerância. O art. 192 fixa o adicional de 40%, 20% ou 10% do salário mínimo. A NR-15 lista os agentes e os limites.', 'Com o [[salario-minimo-2027|salário mínimo de 2027]], de R$ 1.743,00, o adicional de janeiro de 2027 em diante é de R$ 697,20 no grau máximo, R$ 348,60 no médio e R$ 174,30 no mínimo.']),
    ('Como eliminar', ['O fornecimento e o uso correto de EPI que neutralize o agente podem eliminar o adicional, desde que comprovado em laudo (art. 191). Entregue o EPI com registro e treine o uso.']),
    ('No comércio', ['É mais comum em limpeza com produtos químicos, câmaras frias e açougues, entre outros, sempre conforme o laudo.'])],
   fontes=[('CLT, art. 192', clt('192')), ('NR-15 (texto atualizado, PDF)', NR15)], tags='insalubridade adicional 10% 20% 40% grau laudo nr-15 epi', cta='saude')
@@ -707,7 +734,7 @@ A('lei-do-comerciario', 'Lei do comerciário (Lei 12.790/2013): o que ela garant
   'A Lei 12.790/2013 regulamenta a profissão de comerciário. Ela remete o piso salarial à convenção coletiva, exige a anotação da função na carteira e trata da jornada, hoje limitada também pela EC 141/2026.',
   ['Jornada de 8 horas por dia; a semana segue agora os limites da EC 141/2026 (art. 3º).', 'Turnos de revezamento de 6 horas são possíveis (art. 3º, § 2º).', 'Piso salarial fixado em convenção ou acordo coletivo (art. 4º).', 'Dia do Comerciário: 30 de outubro, que não é feriado por si só (art. 7º).'],
   [('Jornada', ['O art. 3º fixou a jornada normal do comerciário em 8 horas diárias e 44 semanais, que só podem ser alteradas por acordo ou convenção coletiva. Com a EC 141/2026, a semana passou a ter no máximo 42 horas desde 16/12/2026 e terá 40 horas a partir de 16/12/2027, porque a Constituição prevalece. Veja [[escala-5x2-jornada-42-horas|escala 5x2]].']),
-   ('Piso e função', ['O piso salarial é definido em convenção ou acordo coletivo (art. 4º), respeitado o [[salario-minimo-2026|salário mínimo]]. A atividade ou função do comerciário deve ser anotada na carteira de trabalho (art. 2º).']),
+   ('Piso e função', ['O piso salarial é definido em convenção ou acordo coletivo (art. 4º), respeitado o [[salario-minimo-2027|salário mínimo]]. A atividade ou função do comerciário deve ser anotada na carteira de trabalho (art. 2º).']),
    ('Dia do Comerciário', ['O art. 7º instituiu o Dia do Comerciário em 30 de outubro. A lei não criou feriado: a folga nesse dia depende da convenção coletiva ou de lei local. Veja [[feriados|feriados no comércio]].'])],
   fontes=[('Lei 12.790/2013', L12790)], tags='lei do comerciario 12790 comerciario piso dia do comerciario 30 de outubro', novo=True, pub=HOJE, cta='geral')
 

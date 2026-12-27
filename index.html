@@ -8,6 +8,12 @@
 /* indique e ganhe: quem chega pelo link de um cliente (?ind=empresa) fica marcado como indicado por ele */
 (function () { try { var m = location.search.match(/[?&]ind=([A-Za-z0-9_-]{3,40})/); if (m) localStorage.setItem('nx-ind', JSON.stringify({ t: m[1], em: Date.now() })); } catch (e) { } })();
 function INDIC() { try { var x = JSON.parse(localStorage.getItem('nx-ind') || 'null'); return x && Date.now() - x.em < 90 * 864e5 ? x.t : ''; } catch (e) { return ''; } }
+/* parceiro contador (27/12): o código do link ?rev=NX123456 (guardado 60 dias neste navegador) vai junto no lead.
+   Se o banco ainda não aceitar o campo revenda (regra não colada), o lead é gravado de novo sem ele: nenhum contato se perde. */
+function REVC() { try { var q = (new URLSearchParams(location.search).get('rev') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (/^NX[A-Z0-9]{6}$/.test(q)) return q; var g = JSON.parse(localStorage.getItem('nx_rev') || 'null'); return g && /^NX[A-Z0-9]{6}$/.test(g.c) && g.ate > Date.now() ? g.c : ''; } catch (e) { return ''; } }
+function gravarLead(url, corpo) { var rv = REVC(); if (rv) corpo.fields.revenda = { stringValue: rv };
+  var ir = function () { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }); };
+  return ir().then(function (r) { if (r.ok || !rv) return r; delete corpo.fields.revenda; return ir(); }); }
 
 /* Registro de erros (Sentry): cole aqui o DSN do projeto (sentry.io > Settings > Projects > Client Keys) para ativar. Vazio = desligado. */
 var SENTRY_DSN = '';
@@ -735,7 +741,7 @@ document.addEventListener('click', function (e) {
     try { var r = await ia([{ role: 'user', content: 'Conversa:\n' + conv.map(function (m) { return (m.r === 'u' ? 'Cliente: ' : 'Assistente: ') + m.t; }).join('\n') + '\nFuncionários informados: ' + (qt || 'não informado') + '\nResponda só um JSON: {"resumo":"interesse e dor do cliente em 1 frase","plano":"Ponto Essencial|Profissional|Empresa|Recrutamento|indefinido"}' }], 'Você resume conversas de vendas em português. Responda apenas JSON válido.', 200);
       var j = JSON.parse(String(r || '').replace(/```json|```/g, '').trim().match(/\{[\s\S]*\}/)[0]); resumo = String(j.resumo || '').slice(0, 400); plano = String(j.plano || '').slice(0, 40); } catch (e) { resumo = conv.filter(function (m) { return m.r === 'u'; }).map(function (m) { return m.t; }).join(' | ').slice(0, 400); }
     var S = function (v) { return { stringValue: String(v) }; }, corpo = { fields: { nome: S(nome), whatsapp: S(wa), empresa: S(emp), funcionarios: S(qt), resumo: S(window.NX_CANAL27_RES ? NX_CANAL27_RES((resumo + (window.QP_RES ? ' · Qual plano: ' + window.QP_RES : '')).slice(0, 400), 495) : (resumo + (window.QP_RES ? ' · Qual plano: ' + window.QP_RES : '')).slice(0, 400)), plano: S(plano), status: S('novo'), origem: S('chat do site'), em: S(new Date().toISOString()), ...(INDIC() ? { indicadoPor: S(INDIC()) } : {}), conversa: { arrayValue: { values: conv.map(function (m) { return { mapValue: { fields: { r: S(m.r), t: S(m.t) } } }; }) } } } };
-    var salvo = false; try { var rs = await fetch(FS + 'leads?key=' + KEYF, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }); salvo = rs.ok; } catch (e) { }
+    var salvo = false; try { var rs = await gravarLead(FS + 'leads?key=' + KEYF, corpo); salvo = rs.ok; } catch (e) { }
     SV.form = false; SV.lead = salvo ? 'ok' : 'falhou'; pinta();
     var w = 'https://wa.me/55' + String(typeof waVendas === 'function' ? waVendas() : WHATS_PADRAO).replace(/\D/g, '') + '?text=' + encodeURIComponent('Olá! Sou ' + nome + (emp ? ', da ' + emp : '') + '. Conversei com o assistente do site e quero saber mais sobre o NEXUM RH.' + (qt ? ' Temos ' + qt + ' funcionários.' : ''));
     var c = document.getElementById('sv-c'); c.insertAdjacentHTML('beforeend', '<div class="sv-acoes"><a class="sv-wa" href="' + w + '" target="_blank" rel="noopener">Falar agora no WhatsApp</a><a class="sv-tg" href="' + APP + '#criar">Testar grátis</a></div>'); c.scrollTop = c.scrollHeight;
@@ -1202,7 +1208,7 @@ window.ERRO38 = { sistema: 'Site', ctx: () => ({ tela: location.pathname }) };
     var conv = DG.map(function (q) { return { r: 'u', t: (q.p + ' ' + (q.o[R[q.k]] ? q.o[R[q.k]][0] : '—')).slice(0, 900) }; });
     var corpo = { fields: { nome: S(nome), whatsapp: S(wa), empresa: S(emp), funcionarios: S(tam), resumo: S(window.NX_CANAL27_RES ? NX_CANAL27_RES(resumo, 495) : resumo), plano: S(pl[0]), status: S('novo'), origem: S('diagnóstico trabalhista'), em: S(new Date().toISOString()), conversa: { arrayValue: { values: conv.map(function (m) { return { mapValue: { fields: { r: S(m.r), t: S(m.t) } } }; }) } } } };
     try { var ind = typeof INDIC === 'function' ? INDIC() : ''; if (ind) corpo.fields.indicadoPor = S(String(ind).slice(0, 59)); } catch (e) { }
-    var ok = false; try { var rs = await fetch(FS65 + 'leads?key=' + KEYF65, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }); ok = rs.ok; } catch (e) { }
+    var ok = false; try { var rs = await gravarLead(FS65 + 'leads?key=' + KEYF65, corpo); ok = rs.ok; } catch (e) { }
     try { if (typeof gtag === 'function') gtag('event', 'generate_lead', { origem: 'diagnostico' }); } catch (e) { }
     var waN = String(typeof waVendas === 'function' ? waVendas() : (typeof WHATS_PADRAO !== 'undefined' ? WHATS_PADRAO : '')).replace(/\D/g, ''), wl = waN ? 'https://wa.me/55' + waN.replace(/^55/, '') + '?text=' + encodeURIComponent('Olá! Sou ' + nome + (emp ? ', da ' + emp : '') + '. Fiz o diagnóstico trabalhista no site (' + nv[0].toLowerCase() + ', ' + n + '/100) e quero ajuda para resolver.') : '';
     var f = document.getElementById('dg22-f'); f.outerHTML = '<div class="fm" id="dg22-rel"><b style="display:block;color:#0E1A4A;margin-bottom:4px">' + (ok ? 'Pronto, ' + esc(nome.split(' ')[0]) + '! Um especialista da NEXUM vai falar com você.' : 'Aqui está o seu relatório.') + '</b><p style="margin:0 0 6px;color:#46507A">Relatório completo:</p></div>';

@@ -246,6 +246,8 @@ async function init() {
   try { firebase.initializeApp(FIREBASE_CONFIG); db = firebase.firestore(); const sm = await db.doc('plataforma/salaMeet').get(); if (sm.exists && sm.data().meet) CFG.meet = sm.data().meet; const c = await db.doc('plataforma/demoAgenda').get(); if (c.exists) { const x = c.data(); CFG = Object.assign(CFG, x, { meet: x.meet || CFG.meet }); } } catch (e) { }
   $('#dur').textContent = CFG.duracao || 30;
   try { const ind = JSON.parse(localStorage.getItem('nx-ind') || 'null'); window._ind = ind && Date.now() - ind.em < 90 * 864e5 ? ind.t : ''; } catch (e) { window._ind = ''; }
+  /* parceiro contador (27/12): código do link ?rev= guardado pelo site; vai no lead, e sem a regra nova o lead é gravado sem ele */
+  try { const q = (new URLSearchParams(location.search).get('rev') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (/^NX[A-Z0-9]{6}$/.test(q)) localStorage.setItem('nx_rev', JSON.stringify({ c: q, ate: Date.now() + 60 * 864e5 })); const g = JSON.parse(localStorage.getItem('nx_rev') || 'null'); window._rev = g && /^NX[A-Z0-9]{6}$/.test(g.c) && g.ate > Date.now() ? g.c : ''; } catch (e) { window._rev = ''; }
   pintaDias();
 }
 $('#ok').onclick = async () => {
@@ -254,12 +256,13 @@ $('#ok').onclick = async () => {
   $('#ok').disabled = true; msg('Agendando…', true);
   const q = quando(dia, hora), id = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
   try {
-    const b = db.batch();
+    const lote = (rv) => { const b = db.batch();
     b.set(db.collection('demoSlots').doc(slotId(dia, hora)), { ocupado: true, em: new Date().toISOString() });
     b.set(db.collection('demos').doc(id), { nome: nome.slice(0, 80), whatsapp: wa, empresa: $('#em').value.trim().slice(0, 120), funcionarios: $('#fu').value.replace(/\D/g, '').slice(0, 6), obs: $('#ob').value.trim().slice(0, 300), quando: q.toISOString(), slot: slotId(dia, hora), status: 'agendada', criadoEm: new Date().toISOString(), indicadoPor: window._ind || '', ...(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#ml').value.trim()) ? { email: $('#ml').value.trim().toLowerCase().slice(0, 120) } : {}) });
     const qd = q.toLocaleDateString('pt-BR', { ...TZ, weekday: 'short', day: '2-digit', month: '2-digit' }) + ' às ' + q.toLocaleTimeString('pt-BR', { ...TZ, hour: '2-digit', minute: '2-digit' });
-    b.set(db.collection('leads').doc('demo_' + id), { nome: nome.slice(0, 80), whatsapp: wa, empresa: $('#em').value.trim().slice(0, 120), funcionarios: $('#fu').value.replace(/\D/g, '').slice(0, 6), resumo: (window.NX_CANAL27_RES ? NX_CANAL27_RES(`Agendou demonstração para ${qd}.${$('#ob').value.trim() ? ' Disse: ' + $('#ob').value.trim().slice(0, 300) : ''}`.slice(0, 490), 495) : `Agendou demonstração para ${qd}.${$('#ob').value.trim() ? ' Disse: ' + $('#ob').value.trim().slice(0, 300) : ''}`.slice(0, 490)), plano: 'indefinido', status: 'novo', origem: 'demonstração', em: new Date().toISOString(), conversa: [], ...(window._ind ? { indicadoPor: window._ind } : {}) });
-    await b.commit();
+    b.set(db.collection('leads').doc('demo_' + id), { nome: nome.slice(0, 80), whatsapp: wa, empresa: $('#em').value.trim().slice(0, 120), funcionarios: $('#fu').value.replace(/\D/g, '').slice(0, 6), resumo: (window.NX_CANAL27_RES ? NX_CANAL27_RES(`Agendou demonstração para ${qd}.${$('#ob').value.trim() ? ' Disse: ' + $('#ob').value.trim().slice(0, 300) : ''}`.slice(0, 490), 495) : `Agendou demonstração para ${qd}.${$('#ob').value.trim() ? ' Disse: ' + $('#ob').value.trim().slice(0, 300) : ''}`.slice(0, 490)), plano: 'indefinido', status: 'novo', origem: 'demonstração', em: new Date().toISOString(), conversa: [], ...(window._ind ? { indicadoPor: window._ind } : {}), ...(rv ? { revenda: rv } : {}) });
+    return b; };
+    try { await lote(window._rev).commit(); } catch (e1) { if (!window._rev) throw e1; await lote('').commit(); }
   } catch (e) { $('#ok').disabled = false; return msg('Esse horário acabou de ser ocupado ou a internet falhou. Escolha outro horário e tente de novo.'), pintaHoras(); }
   const fim = new Date(q.getTime() + (CFG.duracao || 30) * 60000), z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const gl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Demonstração do NEXUM RH')}&dates=${z(q)}/${z(fim)}&details=${encodeURIComponent('Demonstração ao vivo do NEXUM RH.' + (CFG.meet ? '\nSala: ' + CFG.meet : ''))}&location=${encodeURIComponent(CFG.meet || 'Google Meet')}`;

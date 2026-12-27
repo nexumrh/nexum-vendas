@@ -12,7 +12,13 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}th{text
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:12px;background:#1A5CFF;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}.btn:hover{background:#0E47D6}
 .nota{color:#5B6782;font-size:14px;margin:12px 0 0}.aviso{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:14px 16px;font-size:15px;background:#FFF6E5;border:1px solid #F3D9A4;color:#7A4B00;margin:0 0 18px}.aviso svg{flex:none;margin-top:2px}
 .carr{color:#5B6782;text-align:center;padding:40px 0}.rod{text-align:center;padding:20px 16px;color:#5B6782;font-size:13px}:focus-visible{outline:3px solid #9DBBFF;outline-offset:2px}[hidden]{display:none!important}
-@media (max-width:560px){.dl{grid-template-columns:1fr;gap:0 0}.dl dd{margin-bottom:8px}.card{padding:18px}}
+.mud-cmp{display:grid;grid-template-columns:1fr 40px 1fr;gap:10px;margin:0 0 18px}.mud-c{border:1px solid #E2E6F0;border-radius:14px;padding:14px 16px;background:#F8F9FC}.mud-c small{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#5B6782}.mud-c b{display:block;font-size:18px;margin:4px 0 2px;color:#0A1733}.mud-c span{font-size:14px;color:#5B6782}.mud-c.on{border-color:#1A5CFF;background:#EEF3FF}.mud-c.on b{color:#1A5CFF}.mud-sx{display:grid;place-items:center;color:#1A5CFF}
+.mud-l{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;font-size:15px}.mud-l li{display:flex;gap:10px;align-items:flex-start}.mud-l li svg{flex:none;margin-top:3px;color:#0E8A5F}
+.mud-f{border-top:1px solid #E2E6F0;padding-top:18px;display:grid;gap:12px}.mud-f h2{font-size:18px;margin:0;color:#0A1733}.mud-f label{display:block;font-size:14px;font-weight:600;margin:0 0 5px}.mud-f input[type=text]{width:100%;min-height:48px;border:1px solid #CBD3E3;border-radius:12px;padding:10px 14px;font:inherit;font-size:16px;background:#fff}.mud-f input[type=text]:focus{border-color:#1A5CFF;outline:3px solid #DCE5FF}
+.mud-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mud-ck{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;background:#F8F9FC;border:1px solid #E2E6F0;border-radius:12px;padding:12px 14px;cursor:pointer}.mud-ck input{width:20px;height:20px;margin:1px 0 0;flex:none}.mud-f label.mud-ck{display:flex;font-weight:500;font-size:14.5px;margin:0}
+.mud-er{color:#B42318;font-size:14.5px;font-weight:600;min-height:0}.mud-ok{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:16px 18px;background:#E7F6EE;border:1px solid #B7E3CB;color:#0B5E3E;font-size:15.5px;margin:0 0 6px}.mud-ok b{display:block;font-size:17px;color:#0A4D33}.mud-ok svg{flex:none;margin-top:2px}
+.btn[disabled]{opacity:.6;cursor:default}
+@media (max-width:560px){.dl{grid-template-columns:1fr;gap:0 0}.dl dd{margin-bottom:8px}.card{padding:18px}.mud-cmp{grid-template-columns:1fr}.mud-sx{transform:rotate(90deg);height:24px}.mud-g{grid-template-columns:1fr}}
 @media print{.topo{background:#fff;color:#0A1733}.btn,.nota{display:none}body{background:#fff}.card{border:0;box-shadow:none}}</style>
 <style id="nxe-css">
 /* NXE: telas de link (incompleto, não encontrado, vencido, sem conexão, cancelado) e carregamento */
@@ -123,7 +129,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}th{text
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function brl(v) { return (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
   function dt(s) { var d = new Date(s); if (isNaN(d)) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; } return d.toLocaleDateString('pt-BR'); }
-  function val(f) { if (!f) return null; if ('stringValue' in f) return f.stringValue; if ('integerValue' in f) return +f.integerValue; if ('doubleValue' in f) return f.doubleValue; if ('booleanValue' in f) return f.booleanValue; if ('timestampValue' in f) return f.timestampValue; return null; }
+  function val(f) { if (!f) return null; if ('stringValue' in f) return f.stringValue; if ('integerValue' in f) return +f.integerValue; if ('doubleValue' in f) return f.doubleValue; if ('booleanValue' in f) return f.booleanValue; if ('timestampValue' in f) return f.timestampValue; if ('mapValue' in f) { var o = {}, fs = f.mapValue.fields || {}; Object.keys(fs).forEach(function (k) { o[k] = val(fs[k]); }); return o; } return null; }
   /* telas de link com problema: o que é a página, por que não abriu e o que fazer */
   function erro(tipo) {
     var wa = function (m) { return { rotulo: 'Falar com a NEXUM no WhatsApp', href: NXE.wa(m + ' Endereço: ' + NXE.aqui()), estilo: 'wa', icone: 'wa' }; };
@@ -153,7 +159,50 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}th{text
     mostrar(p); contar(doc, p);
   }).catch(function (e) { erro(e && e.message === 'rede' ? 'rede' : 'nao'); });
 
+  /* ---------- 27/12: mudança de plano, assinada aqui mesmo (sem abrir o NEXUM PAY) ---------- */
+  var SRV = 'https://nexumrh.wevellenerrera21.workers.dev';
+  var NOMES = { essencial: 'Ponto Essencial', profissional: 'Profissional', empresa: 'Empresarial' };
+  var ICO_OK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var ICO_SETA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var ICO_FEITO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>';
+  function cpfFmt(v) { var d = String(v || '').replace(/\D/g, '').slice(0, 11); return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4'); }
+  function cpfOk(c) { var d = String(c || '').replace(/\D/g, ''); if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false; function dv(n) { var s = 0; for (var i = 0; i < n; i++) s += +d[i] * (n + 1 - i); var r = (s * 10) % 11; return r === 10 ? 0 : r; } return dv(9) === +d[9] && dv(10) === +d[10]; }
+  function feito(nome, quando, plano) { return '<div class="mud-ok">' + ICO_FEITO + '<div><b>Mudança assinada' + (nome ? ' por ' + esc(nome) : '') + '</b>' + (quando ? 'Em ' + esc(new Date(quando).toLocaleString('pt-BR').slice(0, 17)) + '. ' : '') + 'O plano da empresa já é o ' + esc(NOMES[plano] || plano) + '. Não precisa fazer mais nada: o valor novo vem na próxima fatura do NEXUM PAY.</div></div>'; }
+  function mostrarMudanca(p) {
+    var venceu = false; if (p.validade) { var vd = new Date(String(p.validade).length === 10 ? p.validade + 'T23:59:59-03:00' : p.validade); venceu = !isNaN(vd) && vd < new Date(); }
+    var assinada = p.assinada && p.assinada.em, novo = NOMES[p.plano] || p.plano, atual = NOMES[p.planoAtual] || p.planoAtual || 'Plano atual';
+    document.title = 'Mudança de plano NEXUM' + (p.numero ? ' ' + p.numero : '');
+    var h = '<h1>Mudança de plano' + (p.empresa ? ' da ' + esc(p.empresa) : '') + '</h1><p class="sub">' + (p.numero ? 'Nº ' + esc(p.numero) + ' · ' : '') + 'Enviada em ' + esc(dt(p.criadoEm)) + (p.criadoPor ? ' por ' + esc(p.criadoPor) : '') + '</p>';
+    if (assinada) { cx.innerHTML = h + feito(p.assinada.nome, p.assinada.em, p.plano); return; }
+    if (venceu) h += '<div class="aviso">' + ICO_AV + '<div>Esta proposta valia até ' + esc(dt(p.validade)) + '. Peça uma proposta nova para quem te enviou.</div></div>';
+    var desc = +p.desconto || 0, fiel = p.fidelidade && +p.fielMensal ? +p.fielMensal : 0;
+    h += '<div class="mud-cmp"><div class="mud-c"><small>Hoje</small><b>' + esc(atual) + '</b><span>' + (p.mensalAtual ? brl(p.mensalAtual) + ' por mês' : '') + '</span></div><div class="mud-sx">' + ICO_SETA + '</div><div class="mud-c on"><small>Plano novo</small><b>' + esc(novo) + '</b><span>' + brl(fiel || p.mensal) + ' por mês' + (desc ? ' · ' + String(desc).replace('.', ',') + '% de desconto' : '') + '</span></div></div>';
+    var cond = [(PLANOS[p.plano] ? 'Plano ' + esc(novo) + ': ' + esc(PLANOS[p.plano][1]) + '.' : ''), fiel ? 'A sua empresa está no Plano Fidelidade: o desconto da fidelidade continua, e a mensalidade fica em ' + brl(fiel) + '.' : '', 'A mudança vale a partir da assinatura. O NEXUM PAY cobra o valor novo a partir da próxima fatura em aberto.', 'Os dados, funcionários, pontos e documentos da empresa continuam como estão: nada é apagado.', 'As demais cláusulas do contrato de uso do NEXUM RH continuam valendo.', p.validade ? 'Proposta válida até ' + esc(dt(p.validade)) + '.' : ''].filter(Boolean);
+    h += '<ul class="mud-l">' + cond.map(function (c) { return '<li>' + ICO_OK + '<span>' + c + '</span></li>'; }).join('') + '</ul>';
+    if (!venceu) h += '<form class="mud-f" id="mud-f" novalidate><h2>Assinar a mudança</h2><div><label for="mud-n">Seu nome completo</label><input type="text" id="mud-n" autocomplete="name" maxlength="120" required></div>'
+      + '<div class="mud-g"><div><label for="mud-c">CPF</label><input type="text" id="mud-c" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required></div><div><label for="mud-g">Cargo (opcional)</label><input type="text" id="mud-g" maxlength="60" placeholder="Ex.: sócio, gerente"></div></div>'
+      + '<label class="mud-ck"><input type="checkbox" id="mud-a"><span>Li e concordo com a mudança de plano descrita acima e tenho poderes para representar a empresa.</span></label>'
+      + '<div class="mud-er" id="mud-e" role="alert" aria-live="polite"></div><button class="btn" type="submit" id="mud-b">Assinar e mudar o plano</button>'
+      + '<p class="nota" style="margin:0">Ao assinar, guardamos o seu nome, o CPF, a data, a hora, o endereço de internet (IP) e o aparelho, como prova da assinatura (LGPD, art. 7º, V). Dúvidas: responda a mensagem de quem te enviou o link.</p></form>';
+    cx.innerHTML = h;
+    var f = document.getElementById('mud-f'); if (!f) return;
+    var c = document.getElementById('mud-c'); c.oninput = function () { c.value = cpfFmt(c.value); };
+    f.onsubmit = function (e) {
+      e.preventDefault(); var er = document.getElementById('mud-e'), b = document.getElementById('mud-b'), nome = document.getElementById('mud-n').value.trim().replace(/\s+/g, ' ');
+      er.textContent = '';
+      if (nome.length < 5 || nome.indexOf(' ') < 0) { er.textContent = 'Digite o seu nome completo.'; document.getElementById('mud-n').focus(); return; }
+      if (!cpfOk(c.value)) { er.textContent = 'CPF inválido. Confira os números.'; c.focus(); return; }
+      if (!document.getElementById('mud-a').checked) { er.textContent = 'Marque que leu e concorda com a mudança.'; return; }
+      b.disabled = true; b.textContent = 'Assinando…';
+      fetch(SRV + '/api/proposta/assinar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: tok, nome: nome, cpf: c.value.replace(/\D/g, ''), cargo: document.getElementById('mud-g').value.trim(), aceite: true }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error((j.error && (j.error.message || j.error)) || j.erro || 'Não foi possível assinar agora. Tente de novo em instantes.'); return j; }); })
+        .then(function (j) { cx.innerHTML = '<h1>Mudança de plano' + (p.empresa ? ' da ' + esc(p.empresa) : '') + '</h1><p class="sub">' + (p.numero ? 'Nº ' + esc(p.numero) : '') + '</p>' + feito(j.ja ? '' : nome, j.assinadaEm, j.plano || p.plano); window.scrollTo(0, 0); })
+        .catch(function (x) { b.disabled = false; b.textContent = 'Assinar e mudar o plano'; var m = x && x.message || String(x); er.textContent = x && x.name === 'TypeError' ? 'Sem conexão com a internet. Confira e tente de novo.' : /Rota não encontrada/.test(m) ? 'A assinatura por aqui ainda não está liberada. Responda a mensagem de quem te enviou o link que a NEXUM faz a mudança para você.' : m; });
+    };
+  }
+
   function mostrar(p) {
+    if (p.tipo === 'mudanca') return mostrarMudanca(p);
     var soRs = p.plano === 'recrutamento', pl = PLANOS[p.plano] || null, itens = [];
     if (!soRs && pl) itens.push(['NEXUM RH · Plano ' + pl[0], pl[1]]);
     if (p.rs || soRs) itens.push(['NEXUM Recrutamento e Seleção', soRs ? 'contratado à parte' : 'contratado à parte, para usar com o plano']);

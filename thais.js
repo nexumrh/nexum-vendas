@@ -27,7 +27,9 @@
     olho: ic('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
     fone: ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
     menu: ic('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
-    ok: ic('<path d="M20 6 9 17l-5-5"/>')
+    ok: ic('<path d="M20 6 9 17l-5-5"/>'),
+    up: ic('<path d="M7 10v11"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 18.4 21H7V10l4.3-7.6A1.9 1.9 0 0 1 15 5.9z"/>'),
+    down: ic('<path d="M17 14V3"/><path d="M9 18.1 10 14H4.2a2 2 0 0 1-2-2.3l1.4-7A2 2 0 0 1 5.6 3H17v11l-4.3 7.6A1.9 1.9 0 0 1 9 18.1z"/>')
   };
   var MENU = [
     ['cadastrar', 'Cadastrar minha empresa', 'Teste grátis de 7 dias', I.cad],
@@ -56,6 +58,7 @@
     + '.th-tab{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 8px}.th-tab td{padding:6px 0;border-bottom:1px solid #EEF1F6}.th-tab td+td{text-align:right;white-space:nowrap}.th-tab small{display:block;color:#5B6782;font-size:11.5px}'
     + '.th-step{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1F5FE8;margin:0 0 2px}'
     + '.sv-s.th-s{gap:6px}.sv-s.th-s>button:not(.th-x){display:none!important}.th-x{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid #D5DDEE;background:#fff;color:#0A2A72;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}.th-x:hover{background:#EEF4FF}.th-x.pri{background:#0A2A72;border-color:#0A2A72;color:#fff}'
+    + '.th-aj{background:#F5F8FF;border:1px solid #D5E0FA;border-radius:12px;padding:10px 12px;margin:2px 0}.th-aj b{display:block;font-size:13.5px;color:#0E1A4A;margin:0 0 8px;text-align:center}.th-aj .th-ch{justify-content:center}.th-aj .th-ch button{display:inline-flex;align-items:center;gap:6px}.th-aj .th-ch svg{width:16px;height:16px}'
     + '@media(max-width:420px){.th-menu{grid-template-columns:1fr}}';
 
   function SV() { return window.__sv; }
@@ -83,12 +86,26 @@
     passo: function () { return chips([{ a: 'cancelar-cad', t: 'Cancelar o cadastro' }]); },
     tamanho: function () { return chips([{ a: 'tam:essencial', t: 'Até 10' }, { a: 'tam:profissional', t: '11 a 50' }, { a: 'tam:empresa', t: 'Mais de 50' }]); },
     resumo: resumoHtml,
+    /* 30/12: depois de uma resposta da IA, só "Essa resposta ajudou?"; o menu aparece no "Não ajudou" */
+    ajudou: function () { return '<div class="th-aj" role="group" aria-label="Avaliar a resposta"><b>Essa resposta ajudou?</b><div class="th-ch"><button type="button" data-th="aj-sim">' + I.up + 'Ajudou</button><button type="button" data-th="aj-nao">' + I.down + 'Não ajudou</button></div></div>'; },
     pronto: function () { return chips([{ href: linkCadastro(), t: 'Abrir o cadastro de novo', novo: 1, pri: 1 }, { a: 'menu', t: 'Menu' }]); },
     nada: function () { return ''; }
   };
   window.__thaisDepois = function (c) {
     var inp = document.getElementById('sv-t'); if (inp && !vivo()) inp.placeholder = T.etapa ? 'Escreva aqui a resposta' : 'Escreva sua pergunta';
     if (!c || vivo()) return;
+    var s = SV();
+    if (s && s.enviando) { T.esperaIA = true; return; } // esperando a resposta: nada embaixo dos três pontinhos
+    if (T.esperaIA && s) {
+      T.esperaIA = false;
+      var u = s.msgs[s.msgs.length - 1];
+      if (u && u.role === 'assistant' && !s.form && !T.etapa) {
+        T.widget = 'ajudou';
+        // a conversa para no começo da resposta nova, e não no fim
+        var n = s.msgs.length - 1;
+        Promise.resolve().then(function () { var el = c.children[n]; if (el) c.scrollTop = Math.min(c.scrollHeight, Math.max(0, c.scrollTop + el.getBoundingClientRect().top - c.getBoundingClientRect().top - 8)); });
+      }
+    }
     var f = W[T.widget] || W.nada, h = f(); if (!h) return;
     var d = document.createElement('div'); d.className = 'th-w'; d.innerHTML = h; c.appendChild(d);
   };
@@ -180,6 +197,8 @@
   };
   function acao(a, rot) {
     if (!a) return;
+    if (a === 'aj-sim') { ouve('Ajudou'); diz('Que bom! Se tiver outra dúvida, é só escrever.'); T.widget = 'nada'; pinta(); return; }
+    if (a === 'aj-nao') { ouve('Não ajudou'); diz('Poxa, desculpe! Escolha uma opção abaixo ou escreva a sua dúvida de outro jeito.'); T.widget = 'menu'; pinta(); return; }
     if (a === 'menu') { ouve('Ver o menu'); diz('Claro! O que você precisa?'); T.widget = 'menu'; pinta(); return; }
     if (a === 'cadastrar') { if (rot) ouve(rot); iniciarCadastro(); return; }
     if (a === 'pular' && T.etapa === 'cnpj') { ouve('Pular'); proximo(); return; }
